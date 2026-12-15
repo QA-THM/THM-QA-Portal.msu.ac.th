@@ -3,8 +3,8 @@
    ใช้ร่วมกันทั้ง index.html และ admin.html
    ============================================================ */
 (function () {
-  // ▼▼▼ วาง Web App URL ที่ได้จากการ Deploy ตรงนี้ (ลงท้ายด้วย /exec) ▼▼▼
-  const GAS_URL = 'https://script.google.com/a/macros/s/AKfycbxzwaXXcHvhy6gbTOdXQ1uG1g-7pXnnslDJmHZjUsP2WgijCU2rpFeBHe8kyWgWkF7e/exec';
+  // ▼▼▼ แก้บรรทัดนี้: เอา /a/ ออก ให้เหลือแค่ /macros/s/... ▼▼▼
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbxzwaXXcHvhy6gbTOdXQ1uG1g-7pXnnslDJmHZjUsP2WgijCU2rpFeBHe8kyWgWkF7e/exec';
   // ▲▲▲ ─────────────────────────────────────────────────────────── ▲▲▲
 
   const MAX_RETRY = 3;          // ส่งซ้ำสูงสุด 3 ครั้ง (นอกเหนือจากครั้งแรก)
