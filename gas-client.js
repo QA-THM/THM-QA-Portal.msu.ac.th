@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
   // ▼▼▼ วาง Web App URL ที่ได้จากการ Deploy ตรงนี้ (ลงท้ายด้วย /exec) ▼▼▼
-  const GAS_URL = 'https://script.google.com/macros/s/AKfycbxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/exec';
+  const GAS_URL = 'https://script.google.com/a/macros/msu.ac.th/s/AKfycbxzwaXXcHvhy6gbTOdXQ1uG1g-7pXnnslDJmHZjUsP2WgijCU2rpFeBHe8kyWgWkF7e/exec';
   // ▲▲▲ ─────────────────────────────────────────────────────────── ▲▲▲
 
   const MAX_RETRY = 3;          // ส่งซ้ำสูงสุด 3 ครั้ง (นอกเหนือจากครั้งแรก)
