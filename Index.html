@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ศูนย์รวมระบบสารสนเทศประกันคุณภาพการศึกษา | คณะการท่องเที่ยวและการโรงแรม มมส.</title>
+<meta name="description" content="ศูนย์รวมระบบสารสนเทศงานประกันคุณภาพการศึกษา คณะการท่องเที่ยวและการโรงแรม มหาวิทยาลัยมหาสารคาม ผลการประเมิน EdPEx, AUN-QA, ความพึงพอใจ และระบบ KPI"/>
+<meta name="keywords" content="ประกันคุณภาพการศึกษา, EdPEx, AUN-QA, คณะการท่องเที่ยวและการโรงแรม, มหาวิทยาลัยมหาสารคาม, FTHM, MSU"/>
+<meta name="author" content="คณะการท่องเที่ยวและการโรงแรม มหาวิทยาลัยมหาสารคาม"/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#1a1d2e"/>
+<link rel="canonical" href="https://qa-thm.github.io/THM-QA-Portal.msu.ac.th/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="th_TH"/>
+<meta property="og:site_name" content="FTHM MSU QA Portal"/>
+<meta property="og:title" content="ศูนย์รวมระบบสารสนเทศประกันคุณภาพการศึกษา | FTHM MSU"/>
+<meta property="og:description" content="ผลการประเมิน EdPEx, AUN-QA, ความพึงพอใจ และระบบสารสนเทศของคณะการท่องเที่ยวและการโรงแรม มมส."/>
+<meta property="og:url" content="https://qa-thm.github.io/THM-QA-Portal.msu.ac.th/"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="ศูนย์รวมระบบสารสนเทศประกันคุณภาพการศึกษา | FTHM MSU"/>
+<meta name="twitter:description" content="ผลการประเมิน EdPEx, AUN-QA, ความพึงพอใจ และระบบสารสนเทศของคณะการท่องเที่ยวและการโรงแรม มมส."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun','Segoe UI',sans-serif;background:#f4f6fb;color:#1a1d2e;min-height:100vh;overflow:hidden}
+
+/* ── LAYOUT ── */
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:240px;flex-shrink:0;background:#1a1d2e;display:flex;flex-direction:column;z-index:20;transition:transform .25s}
+.sidebar-brand{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:12px}
+.brand-icon{width:40px;height:40px;background:linear-gradient(135deg,#4f8ef7,#7c5cfc);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0}
+.brand-text strong{display:block;font-size:14px;font-weight:700;color:#fff}
+.brand-text span{font-size:11px;color:rgba(255,255,255,.45)}
+.sidebar-nav{flex:1;padding:16px 12px;overflow-y:auto}
+.nav-group-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.12em;text-transform:uppercase;padding:0 10px;margin:16px 0 6px}
+.nav-group-label:first-child{margin-top:0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px;color:rgba(255,255,255,.55);transition:all .15s;margin-bottom:2px;border:none;background:none;width:100%;text-align:left;font-family:inherit;font-weight:400}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-item.active{background:linear-gradient(135deg,rgba(79,142,247,.25),rgba(124,92,252,.25));color:#fff;font-weight:600}
+.nav-item.active i{color:#4f8ef7}
+.nav-item i{font-size:18px;flex-shrink:0;color:rgba(255,255,255,.4)}
+.sidebar-footer{padding:14px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.sidebar-user{display:flex;align-items:center;gap:10px}
+.user-avatar{width:34px;height:34px;background:linear-gradient(135deg,#4f8ef7,#7c5cfc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:700;flex-shrink:0}
+.user-info strong{display:block;font-size:12px;font-weight:600;color:#fff}
+.user-info span{font-size:11px;color:rgba(255,255,255,.4)}
+
+/* ── MAIN ── */
+.main{flex:1;overflow-y:auto;background:#f4f6fb;display:flex;flex-direction:column;min-width:0}
+.topbar{background:#fff;border-bottom:1px solid #e8eaf0;padding:0 24px;height:60px;display:flex;align-items:center;gap:16px;flex-shrink:0;position:sticky;top:0;z-index:10}
+.topbar-menu{background:none;border:none;color:#6b7280;font-size:20px;cursor:pointer;padding:0;display:none}
+.topbar-title{font-size:16px;font-weight:700;color:#1a1d2e;flex:1}
+.topbar-date{font-size:12px;color:#9ca3af;display:flex;align-items:center;gap:6px}
+
+/* ── PAGE ── */
+.page{display:none;padding:24px;max-width:1400px;margin:0 auto;width:100%}
+.page.active{display:block}
+
+/* ── HOME PAGE ── */
+.slideshow{border-radius:16px;overflow:hidden;position:relative;height:auto;aspect-ratio:16/9;background:#1a1d2e;margin-bottom:24px;flex-shrink:0}.slides{display:flex;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.slide{min-width:100%;height:100%;position:relative;display:flex;align-items:center;overflow:hidden}
+.slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.slide-content{position:relative;z-index:2;padding:40px 48px;max-width:600px}
+.slide-eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px}
+.slide-title{font-size:28px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:10px}
+.slide-desc{font-size:14px;color:rgba(255,255,255,.75);line-height:1.7}
+.slide-gradient{position:absolute;inset:0;background:linear-gradient(120deg,rgba(26,29,46,.95) 0%,rgba(26,29,46,.6) 50%,rgba(26,29,46,.1) 100%)}
+.slide-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:all .2s;border:none;padding:0}
+.dot.active{background:#4f8ef7;width:24px;border-radius:4px}
+.slide-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:none;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:5}
+.slide-btn:hover{background:rgba(255,255,255,.3)}
+.slide-btn.prev{left:16px}
+.slide-btn.next{right:16px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.stat-card{background:#fff;border-radius:14px;padding:20px;border:1px solid #e8eaf0;display:flex;align-items:center;gap:16px;transition:box-shadow .15s}
+.stat-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.stat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.stat-label{font-size:12px;color:#9ca3af;margin-bottom:4px}
+.stat-val{font-size:24px;font-weight:700;color:#1a1d2e}
+.stat-sub{font-size:11px;margin-top:3px;display:flex;align-items:center;gap:4px}
+.stat-up{color:#10b981}
+.stat-neutral{color:#6b7280}
+
+.section-title{font-size:15px;font-weight:700;color:#1a1d2e;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+.quick-card{background:#fff;border-radius:14px;padding:20px 16px;text-align:center;cursor:pointer;border:1px solid #e8eaf0;transition:all .15s;text-decoration:none;display:block}
+.quick-card:hover{border-color:#4f8ef7;transform:translateY(-2px);box-shadow:0 6px 20px rgba(79,142,247,.15)}
+.quick-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 10px}
+.quick-label{font-size:13px;font-weight:600;color:#1a1d2e}
+.quick-sub{font-size:11px;color:#9ca3af;margin-top:3px}
+
+/* ── CARD ── */
+.card{background:#fff;border:1px solid #e8eaf0;border-radius:14px;padding:20px;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:700;color:#1a1d2e;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+/* ── PAGE HEADER ── */
+.page-hdr{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.page-hdr-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.page-hdr-title{font-size:20px;font-weight:700;color:#1a1d2e}
+.page-hdr-sub{font-size:13px;color:#9ca3af;margin-top:2px}
+
+/* ── GENERAL CONTENT ── */
+.content-body{background:#fff;border:1px solid #e8eaf0;border-radius:14px;padding:28px}
+.content-h3{font-size:16px;font-weight:700;color:#1a1d2e;margin:20px 0 10px;padding-bottom:8px;border-bottom:2px solid #4f8ef7;display:inline-block}
+.content-h3:first-child{margin-top:0}
+.content-p{font-size:14px;color:#374151;line-height:1.85;margin-bottom:10px;white-space:pre-wrap}
+.content-img{width:100%;border-radius:10px;margin:12px 0;object-fit:contain;display:none}
+.content-img.show{display:block}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{background:#f8f9fc;padding:10px 14px;text-align:left;font-weight:700;color:#6b7280;border-bottom:2px solid #e8eaf0;white-space:nowrap;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.data-table td{padding:10px 14px;border-bottom:1px solid #f0f1f5;color:#374151}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:#f8f9fc}
+
+/* ── EDPEX ── */
+.btn-primary{background:linear-gradient(135deg,#4f8ef7,#7c5cfc);color:#fff;border:none;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px}
+.btn-primary:hover{opacity:.9}
+.btn-ghost{background:none;border:1px solid #e8eaf0;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit;color:#6b7280}
+.btn-ghost:hover{border-color:#4f8ef7;color:#4f8ef7}
+.add-panel{background:#f8f9fc;border:1px solid #e8eaf0;border-radius:12px;padding:20px;margin-bottom:16px;display:none}
+.add-panel.open{display:block}
+.add-panel h4{font-size:13px;font-weight:700;color:#1a1d2e;margin-bottom:14px}
+.field-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.field-row label{font-size:12px;color:#6b7280;min-width:200px;font-weight:500}
+.field-input{border:1px solid #e8eaf0;border-radius:8px;padding:7px 12px;font-size:13px;width:130px;font-family:inherit;background:#fff}
+.field-input:focus{outline:none;border-color:#4f8ef7}
+
+/* ── PROGRAMS ── */
+.program-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+.program-card{background:#fff;border:1px solid #e8eaf0;border-radius:14px;padding:18px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
+.program-card:hover{border-color:#4f8ef7;transform:translateY(-2px);box-shadow:0 6px 20px rgba(79,142,247,.12)}
+.program-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:14px 14px 0 0}
+.prog-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.prog-name{font-size:13px;font-weight:500;color:#1a1d2e;line-height:1.5;margin-bottom:4px}
+.prog-level{font-size:11px;color:#9ca3af;margin-bottom:10px}
+.prog-years{font-size:11px;color:#6b7280;margin-bottom:8px}
+.prog-score{font-size:22px;font-weight:700}
+.prog-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#d1d5db;font-size:18px}
+.btn-back{display:flex;align-items:center;gap:6px;background:none;border:1px solid #e8eaf0;border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;color:#6b7280}
+.btn-back:hover{border-color:#4f8ef7;color:#4f8ef7}
+.year-select{border:1px solid #e8eaf0;border-radius:8px;padding:6px 12px;font-size:13px;font-family:inherit;background:#fff;cursor:pointer}
+.crit-detail{border:2px solid #e8eaf0;border-radius:12px;padding:16px;margin-top:14px}
+.crit-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.crit-year{font-size:12px;color:#9ca3af;min-width:36px;font-weight:500}
+.crit-bar-bg{flex:1;height:8px;background:#f0f1f5;border-radius:4px;overflow:hidden}
+.crit-bar-fill{height:100%;border-radius:4px;transition:width .4s}
+.crit-num{font-size:12px;font-weight:700;min-width:36px;text-align:right}
+
+/* ── TOOLS ── */
+.tools-section{margin-bottom:24px}
+.tools-label{font-size:11px;font-weight:700;color:#9ca3af;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+.tool-btn{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;padding:6px;cursor:pointer;transition:transform .15s}
+.tool-btn:hover{transform:translateY(-3px)}
+.tool-btn:hover .t-circle{box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.t-circle{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.t-circle.form{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#92400E}
+.t-circle.dash{background:linear-gradient(135deg,#FDE68A,#F59E0B);color:#78350F}
+.t-label{font-size:12px;color:#1a1d2e;text-align:center;line-height:1.4;font-weight:600}
+.t-sub{font-size:11px;color:#9ca3af;text-align:center}
+
+/* ── MINI SLIDESHOW (in general blocks) ── */
+.mini-slideshow{position:relative;border-radius:10px;overflow:hidden;margin:12px 0;background:#f0f1f5}
+.mini-slides{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.mini-slide{min-width:100%;height:280px;flex-shrink:0}
+.mini-slide img{width:100%;height:100%;object-fit:contain;background:#f8f9fc}
+.mini-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:5}
+.mini-nav:hover{background:rgba(0,0,0,.7)}
+.mini-nav.prev{left:8px}
+.mini-nav.next{right:8px}
+.mini-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
+.mini-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);border:none;cursor:pointer;padding:0;transition:all .2s}
+.mini-dot.active{background:#fff;width:18px;border-radius:3px}
+.mini-counter{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px}
+
+/* ── SATISFACTION ── */
+.sat-tabs{display:flex;gap:4px;background:#f4f6fb;border-radius:10px;padding:4px;flex-wrap:wrap}
+.sat-tab{padding:6px 12px;border:none;background:none;border-radius:8px;font-size:12px;font-family:inherit;cursor:pointer;color:#6b7280;font-weight:500;white-space:nowrap}
+.sat-tab.active{background:#fff;color:#9333ea;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.sat-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+.sat-stat-card{background:#fff;border:1px solid #e8eaf0;border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;transition:box-shadow .15s}
+.sat-stat-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.sat-stat-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.sat-stat-label{font-size:12px;color:#9ca3af;margin-bottom:4px}
+.sat-stat-val{font-size:26px;font-weight:700;color:#1a1d2e}
+.sat-stat-sub{font-size:11px;color:#9ca3af;margin-top:3px}
+.sat-main-grid{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.score-badge{display:inline-flex;align-items:center;gap:3px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.score-hi{background:#f0fdf4;color:#16a34a}
+.score-mid{background:#fefce8;color:#ca8a04}
+.score-lo{background:#fff7ed;color:#ea580c}
+.sat-top-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f1f5}
+.sat-top-item:last-child{border-bottom:none}
+.sat-top-name{font-size:13px;font-weight:600;color:#1a1d2e}
+.sat-top-sub{font-size:11px;color:#9ca3af}
+
+/* ── LOADING ── */
+.loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:48px;color:#9ca3af;font-size:14px}
+.spin{animation:spin 1s linear infinite;font-size:22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── BADGE ── */
+.badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* ── OVERLAY ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:15}
+.overlay.open{display:block}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sidebar{position:fixed;top:0;left:0;height:100%;transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .topbar-menu{display:flex}
+  .page{padding:16px}
+  .slideshow{height:240px}
+  .slide-content{padding:24px}
+  .slide-title{font-size:20px}
+  .program-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="ti ti-building-community"></i></div>
+      <div class="brand-text">
+        <strong>FTHM MSU</strong>
+        <span>ฝ่ายประกันคุณภาพ</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">เมนูหลัก</div>
+      <button class="nav-item active" data-page="home"><i class="ti ti-home"></i>หน้าหลัก</button>
+      <button class="nav-item" data-page="general"><i class="ti ti-info-circle"></i>ข้อมูลทั่วไป</button>
+      <div class="nav-group-label">การประเมิน</div>
+      <button class="nav-item" data-page="edpex"><i class="ti ti-award"></i>EdPEx</button>
+      <button class="nav-item" data-page="aunqa"><i class="ti ti-certificate"></i>AUN-QA</button>
+      <div class="nav-group-label">ผลสำรวจ</div>
+      <button class="nav-item" data-page="satisfaction"><i class="ti ti-mood-happy"></i>ความพึงพอใจ</button>
+      <div class="nav-group-label">ระบบ</div>
+      <button class="nav-item" data-page="tools"><i class="ti ti-tools"></i>เครื่องมือ</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">Q</div>
+        <div class="user-info">
+          <strong>QA Portal</strong>
+          <span>คณะการท่องเที่ยวฯ</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <button class="topbar-menu" onclick="toggleSidebar()"><i class="ti ti-menu-2"></i></button>
+      <span class="topbar-title" id="topbar-title">หน้าหลัก</span>
+      <div class="topbar-date"><i class="ti ti-calendar"></i><span id="today-date"></span></div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="page-home">
+      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">ศูนย์รวมระบบสารสนเทศประกันคุณภาพการศึกษา คณะการท่องเที่ยวและการโรงแรม มหาวิทยาลัยมหาสารคาม</h1>
+      <!-- SLIDESHOW -->
+      <div class="slideshow" id="slideshow">
+        <div class="slides" id="slides-track">
+          <div class="slide" style="background:#1a1d2e">
+            <div class="slide-gradient"></div>
+            <div class="slide-content">
+              <div class="slide-eyebrow">กำลังโหลด...</div>
+              <div class="slide-title">ศูนย์รวมระบบสารสนเทศ</div>
+            </div>
+          </div>
+        </div>
+        <button class="slide-btn prev" onclick="slideMove(-1)"><i class="ti ti-chevron-left"></i></button>
+        <button class="slide-btn next" onclick="slideMove(1)"><i class="ti ti-chevron-right"></i></button>
+        <div class="slide-dots" id="slide-dots"></div>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stat-grid" id="home-stats">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#EEF2FF;color:#4f8ef7"><i class="ti ti-award"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">คะแนน EdPEx ล่าสุด</div>
+            <div class="stat-val" id="stat-edpex">—</div>
+            <div class="stat-sub stat-up"><i class="ti ti-trending-up"></i><span id="stat-edpex-year">กำลังโหลด...</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#ECFDF5;color:#059669"><i class="ti ti-certificate"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">หลักสูตร AUN-QA</div>
+            <div class="stat-val" id="stat-aunqa">—</div>
+            <div class="stat-sub stat-neutral"><i class="ti ti-school"></i><span>หลักสูตรที่ผ่านการประเมิน</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#FEF3C7;color:#d97706"><i class="ti ti-chart-bar"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">คะแนน AUN-QA เฉลี่ย</div>
+            <div class="stat-val" id="stat-avg">—</div>
+            <div class="stat-sub stat-neutral"><i class="ti ti-star"></i><span>จาก 5.0 คะแนนเต็ม</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#F5F3FF;color:#7c5cfc"><i class="ti ti-tools"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">ระบบที่ใช้งาน</div>
+            <div class="stat-val" id="stat-tools">—</div>
+            <div class="stat-sub stat-neutral"><i class="ti ti-link"></i><span>ระบบสารสนเทศทั้งหมด</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACCESS -->
+      <div class="section-title"><i class="ti ti-bolt" style="color:#4f8ef7"></i>เข้าถึงด่วน</div>
+      <div class="quick-grid">
+        <div class="quick-card" onclick="goPage('general')">
+          <div class="quick-icon" style="background:#EEF2FF;color:#4f8ef7"><i class="ti ti-info-circle"></i></div>
+          <div class="quick-label">ข้อมูลทั่วไป</div>
+          <div class="quick-sub">เกี่ยวกับ QA</div>
+        </div>
+        <div class="quick-card" onclick="goPage('edpex')">
+          <div class="quick-icon" style="background:#FEF3C7;color:#d97706"><i class="ti ti-award"></i></div>
+          <div class="quick-label">EdPEx</div>
+          <div class="quick-sub">คะแนนรายหมวด</div>
+        </div>
+        <div class="quick-card" onclick="goPage('aunqa')">
+          <div class="quick-icon" style="background:#ECFDF5;color:#059669"><i class="ti ti-certificate"></i></div>
+          <div class="quick-label">AUN-QA</div>
+          <div class="quick-sub">รายหลักสูตร</div>
+        </div>
+        <div class="quick-card" onclick="goPage('tools')">
+          <div class="quick-icon" style="background:#F5F3FF;color:#7c5cfc"><i class="ti ti-tools"></i></div>
+          <div class="quick-label">เครื่องมือ</div>
+          <div class="quick-sub">ระบบสำรวจ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERAL -->
+    <div class="page" id="page-general">
+      <div class="page-hdr">
+        <div class="page-hdr-icon" style="background:#EEF2FF;color:#4f8ef7"><i class="ti ti-info-circle"></i></div>
+        <div><div class="page-hdr-title">ข้อมูลทั่วไป</div><div class="page-hdr-sub">ที่มาและกระบวนการงานประกันคุณภาพการศึกษา</div></div>
+      </div>
+      <div id="general-content"><div class="loading"><i class="ti ti-loader-2 spin"></i>กำลังโหลด...</div></div>
+    </div>
+
+    <!-- EDPEX -->
+    <div class="page" id="page-edpex">
+      <div class="page-hdr">
+        <div class="page-hdr-icon" style="background:#FEF3C7;color:#d97706"><i class="ti ti-award"></i></div>
+        <div><div class="page-hdr-title">EdPEx</div><div class="page-hdr-sub">คะแนนการประเมินคุณภาพการศึกษาเพื่อการดำเนินการที่เป็นเลิศ</div></div>
+      </div>
+      <div id="edpex-content"><div class="loading"><i class="ti ti-loader-2 spin"></i>กำลังโหลด...</div></div>
+    </div>
+
+    <!-- AUN-QA -->
+    <div class="page" id="page-aunqa">
+      <div id="aunqa-list">
+        <div class="page-hdr">
+          <div class="page-hdr-icon" style="background:#ECFDF5;color:#059669"><i class="ti ti-certificate"></i></div>
+          <div><div class="page-hdr-title">AUN-QA</div><div class="page-hdr-sub">ผลการประเมินคุณภาพหลักสูตรตามมาตรฐาน ASEAN University Network</div></div>
+        </div>
+        <div id="program-grid" class="program-grid"><div class="loading"><i class="ti ti-loader-2 spin"></i>กำลังโหลด...</div></div>
+        <div class="card" id="compare-card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+            <div class="card-title" style="margin:0"><i class="ti ti-chart-line" style="color:#059669"></i>เปรียบเทียบคะแนน Overall ทุกหลักสูตร</div>
+            <select class="year-select" id="compare-mode" onchange="updateCompareChart()" style="margin-left:auto"><option value="all">ทุกปี</option></select>
+          </div>
+          <canvas id="compare-chart" height="70"></canvas>
+        </div>
+      </div>
+      <div id="aunqa-detail" style="display:none">
+        <div class="page-hdr">
+          <button class="btn-back" onclick="showAunList()"><i class="ti ti-arrow-left"></i>ย้อนกลับ</button>
+          <div><div class="page-hdr-title" id="detail-code"></div><div class="page-hdr-sub" id="detail-name"></div></div>
+        </div>
+        <div class="card"><div class="card-title"><i class="ti ti-chart-line"></i>คะแนน Overall ตามปีการศึกษา</div><canvas id="aun-overall" height="90"></canvas></div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+            <div class="card-title" style="margin:0"><i class="ti ti-chart-bar"></i>คะแนนแยกรายเกณฑ์</div>
+            <select class="year-select" id="year-sel" onchange="updateCritChart()" style="margin-left:auto"></select>
+          </div>
+          <canvas id="aun-crit" height="90"></canvas>
+        </div>
+        <div class="crit-detail" id="crit-detail-card" style="display:none">
+          <strong id="crit-detail-name" style="font-size:13px;font-weight:700;display:block;margin-bottom:12px"></strong>
+          <div id="crit-detail-bars"></div>
+        </div>
+        <div class="card"><div class="card-title"><i class="ti ti-table"></i>ตารางคะแนนทุกเกณฑ์</div><div class="table-wrap"><table class="data-table" id="aun-table"></table></div></div>
+      </div>
+    </div>
+
+    <!-- TOOLS -->
+    <div class="page" id="page-tools">
+      <div class="page-hdr">
+        <div class="page-hdr-icon" style="background:#FEF3C7;color:#d97706"><i class="ti ti-tools"></i></div>
+        <div><div class="page-hdr-title">เครื่องมือ</div><div class="page-hdr-sub">รวมระบบสารสนเทศทั้งหมดของฝ่ายประกันคุณภาพ</div></div>
+      </div>
+      <div id="tools-content"><div class="loading"><i class="ti ti-loader-2 spin"></i>กำลังโหลด...</div></div>
+    </div>
+
+    <!-- SATISFACTION -->
+    <div class="page" id="page-satisfaction">
+      <div id="sat-list-view">
+        <div class="page-hdr">
+          <div class="page-hdr-icon" style="background:#fdf4ff;color:#9333ea"><i class="ti ti-mood-happy"></i></div>
+          <div><div class="page-hdr-title">ความพึงพอใจ</div><div class="page-hdr-sub">ผลสำรวจความพึงพอใจ ไม่พึงพอใจ และความผูกพันของกลุ่มเป้าหมาย</div></div>
+        </div>
+
+        <div class="sat-stat-grid">
+          <div class="sat-stat-card"><div class="sat-stat-icon" style="background:#f0fdf4;color:#16a34a"><i class="ti ti-mood-smile"></i></div><div><div class="sat-stat-label">ความพึงพอใจ (เฉลี่ยล่าสุด)</div><div class="sat-stat-val" id="avg-satisfy">—</div><div class="sat-stat-sub">จาก 5.0 คะแนนเต็ม</div></div></div>
+          <div class="sat-stat-card"><div class="sat-stat-icon" style="background:#fff7ed;color:#ea580c"><i class="ti ti-mood-sad"></i></div><div><div class="sat-stat-label">ความไม่พึงพอใจ (เฉลี่ยล่าสุด)</div><div class="sat-stat-val" id="avg-dissatisfy">—</div><div class="sat-stat-sub">จาก 5.0 คะแนนเต็ม</div></div></div>
+          <div class="sat-stat-card"><div class="sat-stat-icon" style="background:#fdf4ff;color:#9333ea"><i class="ti ti-heart"></i></div><div><div class="sat-stat-label">ความผูกพัน (เฉลี่ยล่าสุด)</div><div class="sat-stat-val" id="avg-engage">—</div><div class="sat-stat-sub">จาก 5.0 คะแนนเต็ม</div></div></div>
+          <div class="sat-stat-card"><div class="sat-stat-icon" style="background:#eff6ff;color:#2563eb"><i class="ti ti-users"></i></div><div><div class="sat-stat-label">กลุ่มเป้าหมาย</div><div class="sat-stat-val">4</div><div class="sat-stat-sub">กลุ่มที่สำรวจ</div></div></div>
+        </div>
+
+        <div class="section-title"><i class="ti ti-users" style="color:#9333ea"></i>เลือกกลุ่มเพื่อดูรายละเอียด</div>
+        <div class="program-grid" id="sat-group-cards">
+          <div class="loading"><i class="ti ti-loader-2 spin"></i>กำลังโหลด...</div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+            <div class="card-title" style="margin:0"><i class="ti ti-chart-line" style="color:#9333ea"></i>เปรียบเทียบทุกกลุ่ม</div>
+            <select class="year-select" id="sat-metric" onchange="renderSatCompare()" style="margin-left:auto">
+              <option value="satisfy">ความพึงพอใจ</option>
+              <option value="dissatisfy">ความไม่พึงพอใจ</option>
+              <option value="engage">ความผูกพัน</option>
+            </select>
+          </div>
+          <canvas id="sat-compare-chart" height="80"></canvas>
+        </div>
+      </div>
+
+      <div id="sat-detail-view" style="display:none">
+        <div class="page-hdr">
+          <button class="btn-back" onclick="showSatList()"><i class="ti ti-arrow-left"></i>ย้อนกลับ</button>
+          <div><div class="page-hdr-title" id="sat-detail-title"></div><div class="page-hdr-sub" id="sat-detail-sub"></div></div>
+        </div>
+
+        <div class="sat-stat-grid" id="sat-detail-stats"></div>
+
+        <div class="card">
+          <div class="card-title"><i class="ti ti-chart-line"></i>แนวโน้มรายปีการศึกษา</div>
+          <canvas id="sat-detail-chart" height="90"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i class="ti ti-table"></i>ตารางข้อมูลรายปี</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ปีการศึกษา</th><th>😊 พึงพอใจ</th><th>😞 ไม่พึงพอใจ</th><th>💜 ผูกพัน</th><th>สถานะ</th></tr></thead>
+              <tbody id="sat-detail-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ตัวเชื่อมต่อ Google Apps Script (fetch + auto-retry) ต้องอยู่ก่อน script หลัก -->
+<script src="gas-client.js"></script>
+<script>
+// ── CONSTANTS ──
+const AUN_CRIT=['c1','c2','c3','c4','c5','c6','c7','c8'];
+const AUN_CRIT_FULL=['C1 Expected Learning Outcomes','C2 Programme Specification','C3 Programme Structure & Content','C4 Teaching & Learning Approach','C5 Student Assessment','C6 Academic Staff Quality','C7 Support Staff Quality','C8 Student Quality'];
+const CAT_COLORS=['#4f8ef7','#059669','#7c5cfc','#d97706','#ef4444','#0891b2','#84cc16'];
+let aunqaRaw=[],currentProg=null;
+let chartOverall,chartCat,chartAunOverall,chartAunCrit,chartCompare;
+
+// ── DATE ──
+const d=new Date();
+document.getElementById('today-date').textContent=d.toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+
+// ── SLIDESHOW (dynamic from Sheet) ──
+let slideIdx=0,slideTotal=1,slideTimer;
+let slideshowLoaded=false;
+
+function buildSlideshow(slides){
+  slideTotal=slides.length;
+  slideIdx=0;
+  const track=document.getElementById('slides-track');
+  track.style.transition='none';
+  track.innerHTML=slides.map(s=>`
+    <div class="slide" style="background:${s.bg||'#1a1d2e'}">
+      ${s.image?`<img class="slide-img" src="${s.image}" alt="${s.title||''}"/>`:''}
+      <div class="slide-gradient"></div>
+      <div class="slide-content">
+        ${s.eyebrow?`<div class="slide-eyebrow">${s.eyebrow}</div>`:''}
+        <div class="slide-title">${s.title||''}</div>
+        ${s.desc?`<div class="slide-desc">${s.desc}</div>`:''}
+      </div>
+    </div>`).join('');
+  const dots=document.getElementById('slide-dots');
+  dots.innerHTML='';
+  slides.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.className='dot'+(i===0?' active':'');
+    b.onclick=()=>{goSlide(i);resetTimer();};
+    dots.appendChild(b);
+  });
+  requestAnimationFrame(()=>{track.style.transition='';goSlide(0);});
+  resetTimer();
+}
+
+function goSlide(i){
+  if(!slideTotal) return;
+  slideIdx=((i%slideTotal)+slideTotal)%slideTotal;
+  document.getElementById('slides-track').style.transform=`translateX(-${slideIdx*100}%)`;
+  document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('active',j===slideIdx));
+}
+function slideMove(dir){goSlide(slideIdx+dir);resetTimer();}
+function resetTimer(){clearInterval(slideTimer);slideTimer=setInterval(()=>goSlide(slideIdx+1),5500);}
+
+function loadSlideshow(){
+  google.script.run.withSuccessHandler(res=>{
+    const data=JSON.parse(res);
+    if(Array.isArray(data)&&data.length) buildSlideshow(data);
+    else buildSlideshow([{eyebrow:'คณะการท่องเที่ยวและการโรงแรม',title:'ศูนย์รวมระบบสารสนเทศ ประกันคุณภาพการศึกษา',desc:'ระบบบริหารจัดการข้อมูลคุณภาพการศึกษา EdPEx และ AUN-QA มหาวิทยาลัยมหาสารคาม',image:'',bg:'#1a1d2e'}]);
+  }).withFailureHandler(()=>{
+    buildSlideshow([{eyebrow:'คณะการท่องเที่ยวและการโรงแรม',title:'ศูนย์รวมระบบสารสนเทศ',desc:'',image:'',bg:'#1a1d2e'}]);
+  }).getSlideshowData();
+}
+resetTimer();
+
+// ── MINI SLIDESHOW HELPER ──
+const miniState={};
+function buildMiniSlideshow(containerId,images){
+  const c=document.getElementById(containerId);
+  if(!c||!images||!images.length) return;
+  const total=images.length;
+  miniState[containerId]={idx:0,total};
+  c.innerHTML=`
+    <div class="mini-slides" id="${containerId}-track">
+      ${images.map(img=>`<div class="mini-slide"><img src="${img}" alt=""/></div>`).join('')}
+    </div>
+    ${total>1?`
+    <button class="mini-nav prev" onclick="miniMove('${containerId}',-1)"><i class="ti ti-chevron-left"></i></button>
+    <button class="mini-nav next" onclick="miniMove('${containerId}',1)"><i class="ti ti-chevron-right"></i></button>
+    <div class="mini-dots" id="${containerId}-dots">
+      ${images.map((_,i)=>`<button class="mini-dot${i===0?' active':''}" onclick="miniGo('${containerId}',${i})"></button>`).join('')}
+    </div>
+    <div class="mini-counter" id="${containerId}-counter">1 / ${total}</div>`:''}
+  `;
+}
+function miniGo(id,i){
+  const st=miniState[id];if(!st)return;
+  st.idx=((i%st.total)+st.total)%st.total;
+  const track=document.getElementById(id+'-track');
+  if(track)track.style.transform=`translateX(-${st.idx*100}%)`;
+  document.querySelectorAll(`#${id}-dots .mini-dot`).forEach((d,j)=>d.classList.toggle('active',j===st.idx));
+  const cnt=document.getElementById(id+'-counter');if(cnt)cnt.textContent=`${st.idx+1} / ${st.total}`;
+}
+function miniMove(id,dir){const st=miniState[id];if(st)miniGo(id,st.idx+dir);}
+
+// ── NAV ──
+const pageLoaded={};
+document.querySelectorAll('.nav-item').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const p=btn.dataset.page;
+    document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
+    document.getElementById('page-'+p).classList.add('active');
+    document.getElementById('topbar-title').textContent=btn.textContent.trim();
+    closeSidebar();
+    if(!pageLoaded[p]){
+      pageLoaded[p]=true;
+      if(p==='general') loadGeneral();
+      else if(p==='edpex') loadEdpex();
+      else if(p==='aunqa') loadAunqa();
+      else if(p==='tools') loadTools();
+      else if(p==='satisfaction') loadSatisfaction();
+    }
+  });
+});
+
+function goPage(p){
+  document.querySelector(`.nav-item[data-page="${p}"]`).click();
+}
+
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('open');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
+
+// ── GENERAL ──
+function loadGeneral(){
+  google.script.run.withSuccessHandler(res=>{
+    const data=JSON.parse(res);
+    if(!Array.isArray(data)||!data.length){
+      document.getElementById('general-content').innerHTML='<p style="color:#9ca3af;padding:3rem;text-align:center">ยังไม่มีเนื้อหา</p>';return;
+    }
+    document.getElementById('general-content').innerHTML=`<div class="content-body">${data.map((b,i)=>{
+      const imgs=[...(b.images||[])];
+      if(b.image&&b.image.startsWith('data:')&&!imgs.includes(b.image)) imgs.unshift(b.image);
+      const hasImgs=imgs.filter(Boolean).length>0;
+      return `
+        ${b.heading?`<h3 class="content-h3">${b.heading}</h3>`:''}
+        ${b.body?`<p class="content-p">${b.body}</p>`:''}
+        ${hasImgs?`<div class="mini-slideshow" id="mini-${i}"></div>`:''}
+      `;
+    }).join('')}</div>`;
+    data.forEach((b,i)=>{
+      const imgs=[...(b.images||[])];
+      if(b.image&&b.image.startsWith('data:')&&!imgs.includes(b.image)) imgs.unshift(b.image);
+      const validImgs=imgs.filter(Boolean);
+      if(validImgs.length) buildMiniSlideshow('mini-'+i,validImgs);
+    });
+  }).withFailureHandler(()=>{
+    document.getElementById('general-content').innerHTML='<p style="color:#9ca3af;padding:3rem;text-align:center">ไม่สามารถโหลดข้อมูลได้</p>';
+  }).getGeneralContent();
+}
+
+// ── EDPEX ──
+function loadEdpex(){
+  google.script.run.withSuccessHandler(res=>{
+    const data=JSON.parse(res);
+    if(!data.length){document.getElementById('edpex-content').innerHTML='<p style="color:#9ca3af;padding:3rem;text-align:center">ยังไม่มีข้อมูล</p>';return;}
+    const labels=data.map(r=>String(r.year));
+    const totals=data.map(r=>+r.total||[1,2,3,4,5,6,7].reduce((a,n)=>a+(+r['s'+n]||0),0));
+    if(totals.length){document.getElementById('stat-edpex').textContent=totals[totals.length-1];document.getElementById('stat-edpex-year').textContent='ปี '+labels[labels.length-1];}
+    document.getElementById('edpex-content').innerHTML=`
+      <div class="card"><div class="card-title"><i class="ti ti-chart-line" style="color:#4f8ef7"></i>คะแนนรวม EdPEx (ภาพรวม)</div><canvas id="edpex-overall" height="90"></canvas></div>
+      <div class="card"><div class="card-title"><i class="ti ti-chart-bar" style="color:#4f8ef7"></i>คะแนนแยกรายหมวด</div><canvas id="edpex-cat" height="110"></canvas></div>
+      <div class="card"><div class="card-title"><i class="ti ti-table" style="color:#4f8ef7"></i>ตารางสรุปคะแนน</div><div class="table-wrap"><table class="data-table" id="edpex-table"></table></div></div>`;
+    if(chartOverall)chartOverall.destroy();
+    if(chartCat)chartCat.destroy();
+    chartOverall=new Chart(document.getElementById('edpex-overall'),{
+      type:'line',
+      data:{labels,datasets:[{label:'คะแนนรวม',data:totals,borderColor:'#4f8ef7',borderWidth:3,pointRadius:6,pointBackgroundColor:'#fff',pointBorderWidth:3,pointBorderColor:'#4f8ef7',tension:0.4,fill:true,backgroundColor:'rgba(79,142,247,.08)'}]},
+      options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false,grid:{color:'#f0f1f5'},ticks:{font:{size:12}}},x:{grid:{display:false}}}}
+    });
+    const catNames=['หมวด 1','หมวด 2','หมวด 3','หมวด 4','หมวด 5','หมวด 6','หมวด 7'];
+    chartCat=new Chart(document.getElementById('edpex-cat'),{
+      type:'bar',
+      data:{labels,datasets:catNames.map((n,i)=>({label:n,data:data.map(r=>+r['s'+(i+1)]||0),backgroundColor:CAT_COLORS[i]+'cc',borderRadius:6}))},
+      options:{responsive:true,scales:{y:{beginAtZero:true,grid:{color:'#f0f1f5'}},x:{grid:{display:false}}}}
+    });
+    let th='<thead><tr><th>ปี</th>'+catNames.map(n=>`<th>${n}</th>`).join('')+'<th>รวม</th></tr></thead><tbody>';
+    data.forEach(r=>{
+      const tot=[1,2,3,4,5,6,7].reduce((a,n)=>a+(+r['s'+n]||0),0);
+      th+=`<tr><td><strong>${r.year}</strong></td>${[1,2,3,4,5,6,7].map(n=>`<td>${r['s'+n]||0}</td>`).join('')}<td><strong>${tot}</strong></td></tr>`;
+    });
+    document.getElementById('edpex-table').innerHTML=th+'</tbody>';
+  }).withFailureHandler(()=>{
+    document.getElementById('edpex-content').innerHTML='<p style="color:#9ca3af;padding:3rem;text-align:center">ไม่สามารถโหลดข้อมูลได้</p>';
+  }).getEdpexData();
+}
+
+// ── AUN-QA ──
+function getShortCode(r){return r.code||r.program;}
+function getFullName(r){return r.fullname||r.program;}
+
+function loadAunqa(){
+  google.script.run.withSuccessHandler(res=>{
+    aunqaRaw=JSON.parse(res);
+    const FULLNAME_TO_CODE={
+      'ศศ.บ. สาขาวิชาการจัดการการท่องเที่ยวและบริการ (หลักสูตรปรับปรุง พ.ศ. 2565)':'TM-B',
+      'ศศ.บ. สาขาวิชาการจัดการโรงแรมและบริการ (หลักสูตรปรับปรุง พ.ศ. 2565)':'HM-B',
+      'ศศ.บ. สาขาวิชาการจัดการการท่องเที่ยวและบริการนานาชาติ (หลักสูตรภาษาอังกฤษ) (หลักสูตรปรับปรุง พ.ศ. 2565)':'ITM-B',
+      'ศศ.บ. สาขาวิชาศิลปะการปรุงอาหารและการจัดการบริการด้วยไมตรีจิต (หลักสูตรใหม่ พ.ศ. 2566)':'CA-B',
+      'ศศ.ม. สาขาวิชาการจัดการการท่องเที่ยวและการโรงแรม (หลักสูตรปรับปรุง พ.ศ. 2565)':'TH-M',
+      'ปร.ด. สาขาวิชาการจัดการการท่องเที่ยวและการโรงแรม (หลักสูตรปรับปรุง พ.ศ. 2566)':'TH-D',
+    };
+    aunqaRaw.forEach(r=>{
+      if(r.code&&r.code!==r.program){r.fullname=r.fullname||r.program;}
+      else{const m=FULLNAME_TO_CODE[r.program];if(m){r.code=m;r.fullname=r.program;}else{r.code=r.program.length<10?r.program:r.program;r.fullname=r.program;}}
+    });
+    const codes=[...new Set(aunqaRaw.map(r=>getShortCode(r)))];
+    document.getElementById('stat-aunqa').textContent=codes.length;
+    const latestRows=codes.map(c=>{const rows=aunqaRaw.filter(r=>getShortCode(r)===c).sort((a,b)=>+b.year-+a.year);return rows[0];}).filter(Boolean);
+    const avg=latestRows.reduce((a,r)=>a+(+r.overall||0),0)/(latestRows.length||1);
+    document.getElementById('stat-avg').textContent=avg.toFixed(2);
+    renderProgramGrid();
+  }).withFailureHandler(()=>{
+    document.getElementById('program-grid').innerHTML='<p style="color:#9ca3af;padding:2rem">ไม่สามารถโหลดข้อมูลได้</p>';
+  }).getAunqaData();
+}
+
+function renderProgramGrid(){
+  const codeMap=new Map();
+  aunqaRaw.forEach(r=>{const c=getShortCode(r);if(!codeMap.has(c)||+r.year>+codeMap.get(c).year)codeMap.set(c,r);});
+  const programs=[...codeMap.values()];
+  const PROG_COLORS={'TM-B':'#4f8ef7','HM-B':'#059669','ITM-B':'#7c5cfc','CA-B':'#d97706','TH-M':'#ef4444','TH-D':'#0891b2'};
+  document.getElementById('program-grid').innerHTML=programs.map(p=>{
+    const code=getShortCode(p);const full=getFullName(p);
+    const color=p.color||PROG_COLORS[code]||'#4f8ef7';
+    const allYears=aunqaRaw.filter(r=>getShortCode(r)===code).map(r=>r.year).sort((a,b)=>b-a);
+    return `<div class="program-card" onclick="showAunDetail('${code}')" style="--c:${color}">
+      <style>.program-card[onclick="showAunDetail('${code}')"]::before{background:${color}}</style>
+      <span class="prog-badge" style="background:${color}18;color:${color}">${code}</span>
+      <p class="prog-name" title="${full}">${full}</p>
+      <p class="prog-years">มีข้อมูล: ${allYears.join(', ')}</p>
+      <div><span class="prog-score" style="color:${color}">${(+p.overall).toFixed(1)}</span><span style="font-size:12px;color:#9ca3af;margin-left:4px">/5.0 (${p.year})</span></div>
+      <i class="ti ti-chevron-right prog-arrow"></i>
+    </div>`;
+  }).join('');
+  initCompareChart();
+}
+
+function initCompareChart(){
+  const years=[...new Set(aunqaRaw.map(r=>String(r.year)))].sort();
+  const sel=document.getElementById('compare-mode');
+  sel.innerHTML=`<option value="all">ทุกปี</option>`+years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  renderCompareChart('all');
+}
+
+function updateCompareChart(){renderCompareChart(document.getElementById('compare-mode').value);}
+
+function renderCompareChart(mode){
+  const codes=[...new Set(aunqaRaw.map(r=>getShortCode(r)))];
+  const codeMap=new Map();
+  aunqaRaw.forEach(r=>{if(!codeMap.has(getShortCode(r)))codeMap.set(getShortCode(r),r);});
+  const programs=codes.map(c=>codeMap.get(c));
+  const years=[...new Set(aunqaRaw.map(r=>String(r.year)))].sort();
+  const PROG_COLORS={'TM-B':'#4f8ef7','HM-B':'#059669','ITM-B':'#7c5cfc','CA-B':'#d97706','TH-M':'#ef4444','TH-D':'#0891b2'};
+  const colors=programs.map(p=>p.color||PROG_COLORS[getShortCode(p)]||'#4f8ef7');
+  if(chartCompare)chartCompare.destroy();
+  if(mode==='all'){
+    chartCompare=new Chart(document.getElementById('compare-chart'),{
+      type:'line',
+      data:{labels:years,datasets:programs.map((p,i)=>({
+        label:getShortCode(p),
+        data:years.map(y=>{const r=aunqaRaw.find(x=>getShortCode(x)===getShortCode(p)&&String(x.year)===y);return r?+(r.overall):null;}),
+        borderColor:colors[i],backgroundColor:colors[i]+'20',borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#fff',pointBorderWidth:2.5,pointBorderColor:colors[i],tension:0.4,fill:false,spanGaps:true,
+      }))},
+      options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:16,usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:i=>`${i.dataset.label}: ${i.raw?i.raw.toFixed(2):'-'}`,afterLabel:i=>{const r=aunqaRaw.find(x=>getShortCode(x)===i.dataset.label);return r?getFullName(r):'';}}}},scales:{y:{min:0,max:5,grid:{color:'#f0f1f5'},ticks:{stepSize:1}},x:{grid:{display:false}}}}
+    });
+  } else {
+    const data=programs.map(p=>{const r=aunqaRaw.find(x=>getShortCode(x)===getShortCode(p)&&String(x.year)===mode);return r?+(r.overall):null;});
+    chartCompare=new Chart(document.getElementById('compare-chart'),{
+      type:'bar',
+      data:{labels:programs.map(p=>getShortCode(p)),datasets:[{data,backgroundColor:colors.map(c=>c+'cc'),borderRadius:8,borderSkipped:false}]},
+      options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>[getShortCode(programs[i[0].dataIndex])],afterTitle:i=>[getFullName(programs[i[0].dataIndex])],label:i=>i.raw!=null?`Overall: ${i.raw.toFixed(2)}/7`:'ไม่มีข้อมูล'}}},scales:{y:{min:0,max:7,grid:{color:'#f0f1f5'},ticks:{stepSize:1}},x:{grid:{display:false},ticks:{font:{size:11}}}}}
+    });
+  }
+}
+
+function showAunDetail(code){
+  currentProg=code;
+  const rows=aunqaRaw.filter(r=>getShortCode(r)===code).sort((a,b)=>+a.year-+b.year);
+  const p=rows[0];const PROG_COLORS={'TM-B':'#4f8ef7','HM-B':'#059669','ITM-B':'#7c5cfc','CA-B':'#d97706','TH-M':'#ef4444','TH-D':'#0891b2'};
+  const color=p.color||PROG_COLORS[code]||'#4f8ef7';
+  document.getElementById('aunqa-list').style.display='none';
+  document.getElementById('aunqa-detail').style.display='block';
+  document.getElementById('detail-code').textContent=code;
+  document.getElementById('detail-code').style.color=color;
+  document.getElementById('detail-name').textContent=getFullName(p);
+  document.getElementById('crit-detail-card').style.display='none';
+  const years=rows.map(r=>String(r.year));
+  const sel=document.getElementById('year-sel');
+  sel.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  sel.value=years[years.length-1];
+  if(chartAunOverall)chartAunOverall.destroy();
+  if(chartAunCrit)chartAunCrit.destroy();
+  chartAunOverall=new Chart(document.getElementById('aun-overall'),{
+    type:'line',
+    data:{labels:years,datasets:[{label:'Overall',data:rows.map(r=>+r.overall),borderColor:color,borderWidth:3,pointRadius:6,pointBackgroundColor:'#fff',pointBorderWidth:3,pointBorderColor:color,tension:0.4,fill:true,backgroundColor:color+'15'}]},
+    options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{min:0,max:7,grid:{color:'#f0f1f5'},ticks:{stepSize:1}},x:{grid:{display:false}}}}
+  });
+  renderCritChart(rows,sel.value,color);
+  renderAunTable(rows,years);
+}
+
+function renderCritChart(rows,year,color){
+  const row=rows.find(r=>String(r.year)===year)||rows[rows.length-1];
+  if(chartAunCrit)chartAunCrit.destroy();
+  chartAunCrit=new Chart(document.getElementById('aun-crit'),{
+    type:'bar',
+    data:{labels:AUN_CRIT.map(c=>c.toUpperCase()),datasets:[{data:AUN_CRIT.map(c=>+(row[c])||0),backgroundColor:color+'cc',borderRadius:8,borderSkipped:false}]},
+    options:{responsive:true,onClick:(e,els)=>{if(els.length)showCritDetail(els[0].index,color);},plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>[AUN_CRIT_FULL[i[0].dataIndex]],label:i=>`${(+i.raw).toFixed(2)}`}}},scales:{y:{min:0,max:7,grid:{color:'#f0f1f5'},ticks:{stepSize:1}},x:{grid:{display:false}}}}
+  });
+}
+
+function updateCritChart(){
+  const rows=aunqaRaw.filter(r=>getShortCode(r)===currentProg).sort((a,b)=>+a.year-+b.year);
+  const PROG_COLORS={'TM-B':'#4f8ef7','HM-B':'#059669','ITM-B':'#7c5cfc','CA-B':'#d97706','TH-M':'#ef4444','TH-D':'#0891b2'};
+  const color=rows[0]?.color||PROG_COLORS[currentProg]||'#4f8ef7';
+  renderCritChart(rows,document.getElementById('year-sel').value,color);
+  document.getElementById('crit-detail-card').style.display='none';
+}
+
+function showCritDetail(idx,color){
+  const rows=aunqaRaw.filter(r=>getShortCode(r)===currentProg).sort((a,b)=>+a.year-+b.year);
+  const card=document.getElementById('crit-detail-card');
+  card.style.display='block';card.style.borderColor=color;
+  document.getElementById('crit-detail-name').textContent=AUN_CRIT_FULL[idx];
+  document.getElementById('crit-detail-bars').innerHTML=rows.map(r=>{
+    const v=+(r[AUN_CRIT[idx]])||0;
+    return `<div class="crit-row"><span class="crit-year">${r.year}</span><div class="crit-bar-bg"><div class="crit-bar-fill" style="width:${(v/5*100).toFixed(0)}%;background:${color}"></div></div><span class="crit-num">${v.toFixed(2)}</span></div>`;
+  }).join('');
+}
+
+function renderAunTable(rows,years){
+  let h=`<thead><tr><th>เกณฑ์</th>${years.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>`;
+  AUN_CRIT.forEach((c,i)=>{
+    h+=`<tr><td><span style="font-size:10px;color:#9ca3af;font-weight:700;margin-right:6px">${c.toUpperCase()}</span>${AUN_CRIT_FULL[i].replace(c.toUpperCase()+' ','')}</td>`;
+    rows.forEach(r=>{h+=`<td>${(+(r[c])||0).toFixed(2)}</td>`;});h+='</tr>';
+  });
+  document.getElementById('aun-table').innerHTML=h+'</tbody>';
+}
+
+function showAunList(){
+  document.getElementById('aunqa-list').style.display='block';
+  document.getElementById('aunqa-detail').style.display='none';
+  currentProg=null;
+}
+
+// ── TOOLS ──
+function loadTools(){
+  google.script.run.withSuccessHandler(res=>{
+    const data=JSON.parse(res);
+    const groups=[...new Set(data.map(t=>t.group||'อื่นๆ'))];
+    document.getElementById('tools-content').innerHTML=groups.map(g=>{
+      const items=data.filter(t=>(t.group||'อื่นๆ')===g);
+      return `<div class="tools-section">
+        <div class="tools-label">${g}</div>
+        <div class="tool-grid">
+          ${items.map(t=>`
+            <a class="tool-btn" href="${t.url}" target="_blank" rel="noopener">
+              <div class="t-circle ${t.icon==='ti-chart-bar'?'dash':'form'}"><i class="ti ${t.icon||'ti-link'}"></i></div>
+              <span class="t-label">${t.title}</span>
+              <span class="t-sub">${t.desc||''}</span>
+            </a>`).join('')}
+        </div>
+      </div>`;
+    }).join('');
+    document.getElementById('stat-tools').textContent=data.length;
+  }).withFailureHandler(()=>{
+    document.getElementById('tools-content').innerHTML='<p style="color:#9ca3af;padding:3rem;text-align:center">ไม่สามารถโหลดข้อมูลได้</p>';
+  }).getToolsData();
+}
+
+// ── SATISFACTION ──────────────────────────────────────────────
+let satRaw=[],satCurrentGroup=null,satChartCompare=null,satChartDetail=null;
+
+const SAT_GROUPS=[
+  {value:'current',label:'นิสิตปัจจุบัน',color:'#4f8ef7'},
+  {value:'new',    label:'นิสิตใหม่',    color:'#059669'},
+  {value:'grad',   label:'บัณฑิต',       color:'#9333ea'},
+  {value:'staff',  label:'บุคลากร',      color:'#d97706'},
+];
+
+const SAT_DUMMY=[
+  {group:'current',groupName:'นิสิตปัจจุบัน',year:'2565',satisfy:4.12,dissatisfy:1.20,engage:3.95},
+  {group:'current',groupName:'นิสิตปัจจุบัน',year:'2566',satisfy:4.25,dissatisfy:1.10,engage:4.05},
+  {group:'current',groupName:'นิสิตปัจจุบัน',year:'2567',satisfy:4.38,dissatisfy:1.05,engage:4.18},
+  {group:'current',groupName:'นิสิตปัจจุบัน',year:'2568',satisfy:4.45,dissatisfy:0.98,engage:4.30},
+  {group:'new',groupName:'นิสิตใหม่',year:'2565',satisfy:4.05,dissatisfy:1.35,engage:3.80},
+  {group:'new',groupName:'นิสิตใหม่',year:'2566',satisfy:4.18,dissatisfy:1.25,engage:3.90},
+  {group:'new',groupName:'นิสิตใหม่',year:'2567',satisfy:4.30,dissatisfy:1.15,engage:4.02},
+  {group:'new',groupName:'นิสิตใหม่',year:'2568',satisfy:4.42,dissatisfy:1.08,engage:4.15},
+  {group:'grad',groupName:'บัณฑิต',year:'2565',satisfy:4.30,dissatisfy:1.05,engage:4.10},
+  {group:'grad',groupName:'บัณฑิต',year:'2566',satisfy:4.42,dissatisfy:0.98,engage:4.22},
+  {group:'grad',groupName:'บัณฑิต',year:'2567',satisfy:4.55,dissatisfy:0.90,engage:4.38},
+  {group:'grad',groupName:'บัณฑิต',year:'2568',satisfy:4.62,dissatisfy:0.85,engage:4.48},
+  {group:'staff',groupName:'บุคลากร',year:'2565',satisfy:4.20,dissatisfy:1.15,engage:4.00},
+  {group:'staff',groupName:'บุคลากร',year:'2566',satisfy:4.32,dissatisfy:1.08,engage:4.12},
+  {group:'staff',groupName:'บุคลากร',year:'2567',satisfy:4.45,dissatisfy:1.00,engage:4.25},
+  {group:'staff',groupName:'บุคลากร',year:'2568',satisfy:4.52,dissatisfy:0.92,engage:4.35},
+];
+
+function scoreBadge(v){const cls=v>=4?'score-hi':v>=3?'score-mid':'score-lo';return `<span class="score-badge ${cls}">★ ${(+v).toFixed(2)}</span>`;}
+function statusBadge(v){return v>=4?'<span style="background:#f0fdf4;color:#16a34a;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700">ดีมาก</span>':v>=3.5?'<span style="background:#fefce8;color:#ca8a04;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700">ดี</span>':'<span style="background:#fff7ed;color:#ea580c;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700">ปานกลาง</span>';}
+
+function loadSatisfaction(){
+  if(typeof google!=='undefined'&&google.script){
+    google.script.run
+      .withSuccessHandler(res=>{try{const d=JSON.parse(res);satRaw=Array.isArray(d)&&d.length?d:SAT_DUMMY;}catch(e){satRaw=SAT_DUMMY;}renderSatisfaction();})
+      .withFailureHandler(()=>{satRaw=SAT_DUMMY;renderSatisfaction();})
+      .getSatisfactionData();
+  } else {satRaw=SAT_DUMMY;renderSatisfaction();}
+}
+
+function renderSatisfaction(){
+  const latest=SAT_GROUPS.map(g=>{const rows=satRaw.filter(r=>r.group===g.value).sort((a,b)=>String(b.year).localeCompare(String(a.year)));return rows[0];}).filter(Boolean);
+  const avg=(key)=>latest.reduce((a,r)=>a+(+r[key]||0),0)/(latest.length||1);
+  document.getElementById('avg-satisfy').textContent=avg('satisfy').toFixed(2);
+  document.getElementById('avg-dissatisfy').textContent=avg('dissatisfy').toFixed(2);
+  document.getElementById('avg-engage').textContent=avg('engage').toFixed(2);
+
+  document.getElementById('sat-group-cards').innerHTML=SAT_GROUPS.map(g=>{
+    const rows=satRaw.filter(r=>r.group===g.value).sort((a,b)=>String(b.year).localeCompare(String(a.year)));
+    const lat=rows[0];
+    const years=rows.map(r=>r.year);
+    if(!lat) return `<div class="program-card" style="border-top:3px solid ${g.color};opacity:.5">
+      <span class="prog-badge" style="background:${g.color}18;color:${g.color}">${g.label}</span>
+      <p class="prog-name" style="color:#9ca3af">ยังไม่มีข้อมูล</p>
+    </div>`;
+    return `<div class="program-card" onclick="showSatDetail('${g.value}')" style="border-top:3px solid ${g.color}">
+      <span class="prog-badge" style="background:${g.color}18;color:${g.color}">${g.label}</span>
+      <p class="prog-level">มีข้อมูล: ${years.join(', ')}</p>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#6b7280">😊 พึงพอใจ</span><strong style="color:${g.color}">${(+lat.satisfy).toFixed(2)}</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#6b7280">😞 ไม่พึงพอใจ</span><strong style="color:#ea580c">${(+lat.dissatisfy).toFixed(2)}</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#6b7280">💜 ผูกพัน</span><strong style="color:#9333ea">${(+lat.engage).toFixed(2)}</strong></div>
+      </div>
+      <p class="prog-level" style="margin-top:6px">ปีล่าสุด: ${lat.year}</p>
+      <i class="ti ti-chevron-right prog-arrow"></i>
+    </div>`;
+  }).join('');
+
+  renderSatCompare();
+}
+
+function renderSatCompare(){
+  const metric=document.getElementById('sat-metric')?.value||'satisfy';
+  const metricLabel={'satisfy':'ความพึงพอใจ','dissatisfy':'ความไม่พึงพอใจ','engage':'ความผูกพัน'};
+  const years=[...new Set(satRaw.map(r=>String(r.year)))].sort();
+  if(satChartCompare)satChartCompare.destroy();
+  satChartCompare=new Chart(document.getElementById('sat-compare-chart'),{
+    type:'line',
+    data:{labels:years,datasets:SAT_GROUPS.map(g=>({
+      label:g.label,
+      data:years.map(y=>{const r=satRaw.find(x=>x.group===g.value&&String(x.year)===y);return r?(+r[metric]):null;}),
+      borderColor:g.color,backgroundColor:g.color+'15',borderWidth:2.5,
+      pointRadius:5,pointBackgroundColor:'#fff',pointBorderWidth:2.5,pointBorderColor:g.color,
+      tension:0.4,fill:false,spanGaps:true,
+    }))},
+    options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:14,usePointStyle:true}},tooltip:{callbacks:{title:i=>[`ปี ${i[0].label} — ${metricLabel[metric]}`],label:i=>`${i.dataset.label}: ${i.raw!=null?i.raw.toFixed(2):'—'}/5`}}},scales:{y:{min:0,max:5,grid:{color:'#f0f1f5'},ticks:{stepSize:1}},x:{grid:{display:false}}}}
+  });
+}
+
+function showSatDetail(group){
+  satCurrentGroup=group;
+  const gInfo=SAT_GROUPS.find(g=>g.value===group);
+  const rows=satRaw.filter(r=>r.group===group).sort((a,b)=>String(a.year).localeCompare(String(b.year)));
+  const lat=rows[rows.length-1];
+  document.getElementById('sat-list-view').style.display='none';
+  document.getElementById('sat-detail-view').style.display='block';
+  document.getElementById('sat-detail-title').textContent=gInfo.label;
+  document.getElementById('sat-detail-title').style.color=gInfo.color;
+  document.getElementById('sat-detail-sub').textContent=`มีข้อมูล ${rows.length} ปีการศึกษา`;
+
+  document.getElementById('sat-detail-stats').innerHTML=lat?`
+    <div class="sat-stat-card"><div class="sat-stat-icon" style="background:#f0fdf4;color:#16a34a"><i class="ti ti-mood-smile"></i></div><div><div class="sat-stat-label">พึงพอใจล่าสุด (${lat.year})</div><div class="sat-stat-val">${(+lat.satisfy).toFixed(2)}</div></div></div>
+    <div class="sat-stat-card"><div class="sat-stat-icon" style="background:#fff7ed;color:#ea580c"><i class="ti ti-mood-sad"></i></div><div><div class="sat-stat-label">ไม่พึงพอใจล่าสุด (${lat.year})</div><div class="sat-stat-val">${(+lat.dissatisfy).toFixed(2)}</div></div></div>
+    <div class="sat-stat-card"><div class="sat-stat-icon" style="background:#fdf4ff;color:#9333ea"><i class="ti ti-heart"></i></div><div><div class="sat-stat-label">ผูกพันล่าสุด (${lat.year})</div><div class="sat-stat-val">${(+lat.engage).toFixed(2)}</div></div></div>`:'';
+
+  const years=rows.map(r=>String(r.year));
+  if(satChartDetail)satChartDetail.destroy();
+  satChartDetail=new Chart(document.getElementById('sat-detail-chart'),{
+    type:'line',
+    data:{labels:years,datasets:[
+      {label:'😊 ความพึงพอใจ',   data:rows.map(r=>+r.satisfy),   borderColor:'#16a34a',backgroundColor:'#16a34a15',borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#fff',pointBorderWidth:2.5,pointBorderColor:'#16a34a',tension:0.4,fill:true},
+      {label:'😞 ความไม่พึงพอใจ',data:rows.map(r=>+r.dissatisfy),borderColor:'#ea580c',backgroundColor:'#ea580c10',borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#fff',pointBorderWidth:2.5,pointBorderColor:'#ea580c',tension:0.4,fill:true},
+      {label:'💜 ความผูกพัน',    data:rows.map(r=>+r.engage),    borderColor:gInfo.color,backgroundColor:gInfo.color+'10',borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#fff',pointBorderWidth:2.5,pointBorderColor:gInfo.color,tension:0.4,fill:true},
+    ]},
+    options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:14,usePointStyle:true}}},scales:{y:{min:0,max:5,grid:{color:'#f0f1f5'},ticks:{stepSize:1}},x:{grid:{display:false}}}}
+  });
+
+  document.getElementById('sat-detail-tbody').innerHTML=rows.map(r=>`
+    <tr>
+      <td><strong>${r.year}</strong></td>
+      <td>${scoreBadge(r.satisfy)}</td>
+      <td>${scoreBadge(r.dissatisfy)}</td>
+      <td>${scoreBadge(r.engage)}</td>
+      <td>${statusBadge(r.satisfy)}</td>
+    </tr>`).join('');
+}
+
+function showSatList(){
+  document.getElementById('sat-list-view').style.display='block';
+  document.getElementById('sat-detail-view').style.display='none';
+  satCurrentGroup=null;
+}
+
+// ── INIT ──
+pageLoaded['home']=true;
+loadSlideshow();
+loadHomeStats();
+
+function loadHomeStats(){
+  google.script.run.withSuccessHandler(res=>{
+    try{
+      const data=JSON.parse(res);
+      if(data&&data.length){
+        const totals=data.map(r=>+r.total||[1,2,3,4,5,6,7].reduce((a,n)=>a+(+r['s'+n]||0),0));
+        const labels=data.map(r=>String(r.year));
+        document.getElementById('stat-edpex').textContent=totals[totals.length-1]||'—';
+        document.getElementById('stat-edpex-year').textContent='ปี '+labels[labels.length-1];
+      }
+    }catch(e){}
+  }).withFailureHandler(()=>{}).getEdpexData();
+
+  google.script.run.withSuccessHandler(res=>{
+    try{
+      const data=JSON.parse(res);
+      if(Array.isArray(data)&&data.length){
+        const codes=[...new Set(data.map(r=>getShortCode(r)))];
+        document.getElementById('stat-aunqa').textContent=codes.length;
+        const latest=codes.map(c=>{const rows=data.filter(r=>getShortCode(r)===c).sort((a,b)=>+b.year-+a.year);return rows[0];}).filter(Boolean);
+        const avg=latest.reduce((a,r)=>a+(+r.overall||0),0)/(latest.length||1);
+        document.getElementById('stat-avg').textContent=avg.toFixed(2);
+      }
+    }catch(e){}
+  }).withFailureHandler(()=>{}).getAunqaData();
+
+  google.script.run.withSuccessHandler(res=>{
+    try{const data=JSON.parse(res);if(Array.isArray(data))document.getElementById('stat-tools').textContent=data.length;}catch(e){}
+  }).withFailureHandler(()=>{}).getToolsData();
+}
+</script>
+</body>
+</html>
