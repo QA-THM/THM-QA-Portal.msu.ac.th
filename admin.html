@@ -9,13 +9,27 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Sarabun','Segoe UI',sans-serif;background:#f4f6fb;color:#1a1d2e;min-height:100vh}
-.layout{display:flex;min-height:100vh}
+/* LOGIN SCREEN */
+.login-wrap{position:fixed;inset:0;background:linear-gradient(135deg,#1a1d2e 0%,#252a44 100%);display:flex;align-items:center;justify-content:center;padding:16px;z-index:200}
+.login-box{background:#fff;width:100%;max-width:380px;border-radius:16px;padding:32px 28px;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:center}
+.login-logo{width:52px;height:52px;background:linear-gradient(135deg,#4f8ef7,#7c5cfc);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;margin:0 auto 14px}
+.login-box h1{font-size:19px;font-weight:700;color:#1a1d2e;margin-bottom:4px}
+.login-box p{font-size:12.5px;color:#6b7280;margin-bottom:20px}
+.login-input{width:100%;border:1.5px solid #e8eaf0;border-radius:10px;padding:11px 14px;font-size:14px;font-family:inherit;margin-bottom:12px;text-align:center;letter-spacing:1px}
+.login-input:focus{outline:none;border-color:#4f8ef7}
+.login-btn{width:100%;background:linear-gradient(135deg,#4f8ef7,#7c5cfc);color:#fff;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px}
+.login-btn:disabled{opacity:.6;cursor:not-allowed}
+.login-err{color:#dc2626;font-size:12px;margin-top:10px;min-height:18px}
+/* LAYOUT */
+.layout{display:none;min-height:100vh}
+.layout.unlocked{display:flex}
 .sidebar{width:210px;background:#1a1d2e;flex-shrink:0;display:flex;flex-direction:column}
 .sidebar-top{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
 .sidebar-top .logo{width:36px;height:36px;background:linear-gradient(135deg,#4f8ef7,#7c5cfc);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;margin-bottom:8px}
 .sidebar-top strong{display:block;font-size:13px;color:#fff;font-weight:700}
 .sidebar-top p{font-size:11px;color:rgba(255,255,255,.4)}
 .sidebar nav{padding:12px 8px;flex:1}
+.sidebar-foot{padding:12px 8px;border-top:1px solid rgba(255,255,255,.08)}
 .nav-lbl{font-size:10px;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;padding:0 10px;margin:14px 0 6px}
 .nav-lbl:first-child{margin-top:0}
 .nav-btn{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:none;background:none;color:rgba(255,255,255,.55);font-size:13px;font-family:inherit;border-radius:8px;cursor:pointer;margin-bottom:2px;text-align:left}
@@ -78,7 +92,20 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="layout">
+
+<!-- หน้าต่างล็อกอิน (บังหน้าแอดมินจนกว่าจะยืนยันรหัสผ่าน) -->
+<div class="login-wrap" id="login-screen">
+  <form class="login-box" onsubmit="handleLogin(event)">
+    <div class="login-logo"><i class="ti ti-lock"></i></div>
+    <h1>เข้าสู่ระบบผู้ดูแล</h1>
+    <p>FTHM QA Portal — ระบบจัดการข้อมูลประกันคุณภาพ</p>
+    <input type="password" id="admin-pass-input" class="login-input" placeholder="กรอกรหัสผ่านผู้ดูแลระบบ" autocomplete="current-password" required/>
+    <button type="submit" class="login-btn" id="login-btn"><i class="ti ti-login"></i>เข้าสู่ระบบ</button>
+    <div class="login-err" id="login-err"></div>
+  </form>
+</div>
+
+<div class="layout" id="admin-layout">
   <aside class="sidebar">
     <div class="sidebar-top">
       <div class="logo"><i class="ti ti-settings"></i></div>
@@ -95,6 +122,9 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
       <div class="nav-lbl">ระบบ</div>
       <button class="nav-btn" data-sec="tools"><i class="ti ti-tools"></i>เครื่องมือ</button>
     </nav>
+    <div class="sidebar-foot">
+      <button class="nav-btn" onclick="logoutAdmin()" style="color:#fca5a5"><i class="ti ti-logout" style="color:#fca5a5"></i>ออกจากระบบ</button>
+    </div>
   </aside>
 
   <main class="main">
@@ -170,10 +200,60 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 <!-- ตัวเชื่อมต่อ Google Apps Script (fetch + auto-retry) ต้องอยู่ก่อน script หลัก -->
 <script src="gas-client.js"></script>
 <script>
+// ── AUTH GATE ──
+function unlockAdmin() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('admin-layout').classList.add('unlocked');
+  loadGeneral(); loadSlideshow(); loadEdpex(); loadAunqa(); loadTools();
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const input = document.getElementById('admin-pass-input');
+  const btn = document.getElementById('login-btn');
+  const errEl = document.getElementById('login-err');
+  const key = input.value.trim();
+  if (!key) return;
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i> กำลังตรวจสอบ...';
+  errEl.textContent = '';
+
+  sessionStorage.setItem('fthm_admin_key', key);
+  try {
+    await window.gasCall('verifyAdminKey', []);
+    unlockAdmin();
+  } catch (err) {
+    sessionStorage.removeItem('fthm_admin_key');
+    errEl.textContent = err.message || 'รหัสผ่านไม่ถูกต้อง';
+    input.value = '';
+    input.focus();
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="ti ti-login"></i>เข้าสู่ระบบ';
+  }
+}
+
+function logoutAdmin() {
+  sessionStorage.removeItem('fthm_admin_key');
+  location.reload();
+}
+
+// เช็กว่าเคยล็อกอินค้างไว้ในแท็บนี้หรือไม่
+(async function checkSavedSession() {
+  if (!sessionStorage.getItem('fthm_admin_key')) return;
+  try {
+    await window.gasCall('verifyAdminKey', []);
+    unlockAdmin();
+  } catch (_) {
+    sessionStorage.removeItem('fthm_admin_key');
+  }
+})();
+
 // ── NAV ──
-document.querySelectorAll('.nav-btn').forEach(btn=>{
+document.querySelectorAll('.nav-btn[data-sec]').forEach(btn=>{
   btn.addEventListener('click',()=>{
-    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.nav-btn[data-sec]').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('sec-'+btn.dataset.sec).classList.add('active');
@@ -461,9 +541,6 @@ function addToolRow(){toolsData.push({title:'',desc:'',url:'',icon:'ti-link',gro
 function removeToolRow(i){toolsData.splice(i,1);renderToolsRows();}
 function loadTools(){google.script.run.withSuccessHandler(res=>{toolsData=JSON.parse(res);renderToolsRows();}).getToolsData();}
 function saveTools(){setSaving(true);google.script.run.withSuccessHandler(()=>{setSaving(false);toast('บันทึกสำเร็จ ✓');}).withFailureHandler(e=>{setSaving(false);toast('เกิดข้อผิดพลาด: '+(e&&e.message||''),'err');}).saveToolsData(JSON.stringify(toolsData));}
-
-// ── INIT ──
-loadGeneral();loadSlideshow();loadEdpex();loadAunqa();loadTools();
 </script>
 </body>
 </html>
