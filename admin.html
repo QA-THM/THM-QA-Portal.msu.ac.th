@@ -20,9 +20,8 @@ body{font-family:'Sarabun','Segoe UI',sans-serif;background:#f4f6fb;color:#1a1d2
 .login-btn{width:100%;background:linear-gradient(135deg,#4f8ef7,#7c5cfc);color:#fff;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px}
 .login-btn:disabled{opacity:.6;cursor:not-allowed}
 .login-err{color:#dc2626;font-size:12px;margin-top:10px;min-height:18px}
-/* LAYOUT */
-.layout{display:none;min-height:100vh}
-.layout.unlocked{display:flex}
+/* ADMIN LAYOUT (สร้าง DOM ทีหลังจากเซิร์ฟเวอร์) */
+.layout{display:flex;min-height:100vh}
 .sidebar{width:210px;background:#1a1d2e;flex-shrink:0;display:flex;flex-direction:column}
 .sidebar-top{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
 .sidebar-top .logo{width:36px;height:36px;background:linear-gradient(135deg,#4f8ef7,#7c5cfc);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;margin-bottom:8px}
@@ -66,26 +65,21 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 .toast.err{background:#991b1b}
 .saving-overlay{display:none;position:fixed;inset:0;background:rgba(255,255,255,.75);z-index:50;align-items:center;justify-content:center;font-size:15px;color:#4f8ef7;font-weight:600;gap:10px}
 .saving-overlay.show{display:flex}
-/* BLOCK */
 .block-item{border:1px solid #e8eaf0;border-radius:10px;padding:16px;margin-bottom:12px;background:#fafbff}
 .block-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .block-badge{font-size:11px;font-weight:700;color:#4f8ef7;background:#EEF2FF;padding:3px 10px;border-radius:20px}
 .block-actions{display:flex;gap:6px}
-/* IMAGES */
 .imgs-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .img-thumb{position:relative;display:inline-block}
 .img-thumb img{width:90px;height:64px;object-fit:cover;border-radius:7px;border:1px solid #e8eaf0;display:block}
 .img-thumb-ph{width:90px;height:64px;border-radius:7px;border:1px solid #e8eaf0;background:#f0f4ff;display:flex;align-items:center;justify-content:center;font-size:10px;color:#4f8ef7;text-align:center;padding:4px}
 .img-del{position:absolute;top:-6px;right:-6px;background:#dc2626;color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
 .upload-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
-/* SLIDESHOW */
 .slide-item{border:1px solid #e8eaf0;border-radius:10px;padding:16px;margin-bottom:12px;background:#fafbff}
 .slide-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .slide-badge{font-size:11px;font-weight:700;color:#7c5cfc;background:#f5f3ff;padding:3px 10px;border-radius:20px}
 .color-preview{width:100%;height:38px;border-radius:8px;border:1px solid #e8eaf0;margin-top:6px}
-/* EDPEX */
 .edpex-item{border:1px solid #e8eaf0;border-radius:9px;padding:12px;margin-bottom:10px;background:#fafbff}
-/* TOOLS */
 .tool-row{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:8px;align-items:end;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #f0f1f5}
 .tool-row:last-child{border-bottom:none}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -93,7 +87,6 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 </head>
 <body>
 
-<!-- หน้าต่างล็อกอิน (บังหน้าแอดมินจนกว่าจะยืนยันรหัสผ่าน) -->
 <div class="login-wrap" id="login-screen">
   <form class="login-box" onsubmit="handleLogin(event)">
     <div class="login-logo"><i class="ti ti-lock"></i></div>
@@ -105,106 +98,26 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
   </form>
 </div>
 
-<div class="layout" id="admin-layout">
-  <aside class="sidebar">
-    <div class="sidebar-top">
-      <div class="logo"><i class="ti ti-settings"></i></div>
-      <strong>Admin Panel</strong>
-      <p>FTHM QA Portal</p>
-    </div>
-    <nav>
-      <div class="nav-lbl">เนื้อหา</div>
-      <button class="nav-btn active" data-sec="general"><i class="ti ti-info-circle"></i>ข้อมูลทั่วไป</button>
-      <button class="nav-btn" data-sec="slideshow"><i class="ti ti-slideshow"></i>Slideshow หน้าหลัก</button>
-      <div class="nav-lbl">การประเมิน</div>
-      <button class="nav-btn" data-sec="edpex"><i class="ti ti-award"></i>EdPEx</button>
-      <button class="nav-btn" data-sec="aunqa"><i class="ti ti-certificate"></i>AUN-QA</button>
-      <div class="nav-lbl">ระบบ</div>
-      <button class="nav-btn" data-sec="tools"><i class="ti ti-tools"></i>เครื่องมือ</button>
-    </nav>
-    <div class="sidebar-foot">
-      <button class="nav-btn" onclick="logoutAdmin()" style="color:#fca5a5"><i class="ti ti-logout" style="color:#fca5a5"></i>ออกจากระบบ</button>
-    </div>
-  </aside>
-
-  <main class="main">
-
-    <!-- GENERAL -->
-    <div class="section active" id="sec-general">
-      <div class="page-hd">
-        <div class="page-hd-icon" style="background:#EEF2FF;color:#4f8ef7"><i class="ti ti-info-circle"></i></div>
-        <div><h2>ข้อมูลทั่วไป</h2><p>เพิ่ม/ลบบล็อกเนื้อหา แต่ละบล็อกมีหัวข้อ เนื้อหา และรูปได้หลายรูป (แสดงเป็น Slideshow)</p></div>
-      </div>
-      <div id="general-blocks"></div>
-      <button class="btn-add" onclick="addBlock()"><i class="ti ti-plus"></i>เพิ่มบล็อกใหม่</button>
-      <div style="margin-top:14px">
-        <button class="btn-save" onclick="saveGeneral()"><i class="ti ti-device-floppy"></i>บันทึกการเปลี่ยนแปลง</button>
-      </div>
-    </div>
-
-    <!-- SLIDESHOW -->
-    <div class="section" id="sec-slideshow">
-      <div class="page-hd">
-        <div class="page-hd-icon" style="background:#f5f3ff;color:#7c5cfc"><i class="ti ti-slideshow"></i></div>
-        <div><h2>Slideshow หน้าหลัก</h2><p>จัดการสไลด์บนหน้าหลัก เพิ่ม/ลบ/เรียงลำดับ อัปรูปได้ทุกสไลด์</p></div>
-      </div>
-      <div id="slideshow-items"></div>
-      <button class="btn-add" onclick="addSlide()"><i class="ti ti-plus"></i>เพิ่มสไลด์ใหม่</button>
-      <div style="margin-top:14px">
-        <button class="btn-save" onclick="saveSlideshow()"><i class="ti ti-device-floppy"></i>บันทึก Slideshow</button>
-      </div>
-    </div>
-
-    <!-- EDPEX -->
-    <div class="section" id="sec-edpex">
-      <div class="page-hd">
-        <div class="page-hd-icon" style="background:#FEF3C7;color:#d97706"><i class="ti ti-award"></i></div>
-        <div><h2>EdPEx</h2><p>แก้ไขคะแนนแต่ละปี</p></div>
-      </div>
-      <div class="card">
-        <div id="edpex-rows"></div>
-        <button class="btn-add" onclick="addEdpexRow()"><i class="ti ti-plus"></i>เพิ่มปีใหม่</button>
-      </div>
-      <button class="btn-save" onclick="saveEdpex()"><i class="ti ti-device-floppy"></i>บันทึก</button>
-    </div>
-
-    <!-- AUNQA -->
-    <div class="section" id="sec-aunqa">
-      <div class="page-hd">
-        <div class="page-hd-icon" style="background:#ECFDF5;color:#059669"><i class="ti ti-certificate"></i></div>
-        <div><h2>AUN-QA</h2><p>แก้ไขคะแนนแต่ละหลักสูตร แยกตามปี</p></div>
-      </div>
-      <div id="aunqa-cards"></div>
-      <button class="btn-save" onclick="saveAunqa()"><i class="ti ti-device-floppy"></i>บันทึก</button>
-    </div>
-
-    <!-- TOOLS -->
-    <div class="section" id="sec-tools">
-      <div class="page-hd">
-        <div class="page-hd-icon" style="background:#FEF3C7;color:#d97706"><i class="ti ti-tools"></i></div>
-        <div><h2>เครื่องมือ</h2><p>แก้ไขชื่อ คำอธิบาย และลิ้งก์ระบบ</p></div>
-      </div>
-      <div class="card">
-        <div id="tools-rows"></div>
-        <button class="btn-add" onclick="addToolRow()"><i class="ti ti-plus"></i>เพิ่มระบบใหม่</button>
-      </div>
-      <button class="btn-save" onclick="saveTools()"><i class="ti ti-device-floppy"></i>บันทึก</button>
-    </div>
-
-  </main>
-</div>
+<!-- พื้นที่ว่างเปล่า: จะถูกเติมโครงสร้างแอดมินเมื่อเซิร์ฟเวอร์ยืนยันรหัสผ่านแล้วเท่านั้น -->
+<div id="admin-root"></div>
 
 <div class="toast" id="toast"></div>
 <div class="saving-overlay" id="saving"><i class="ti ti-loader-2" style="font-size:22px;animation:spin 1s linear infinite"></i>กำลังบันทึก...</div>
 
-<!-- ตัวเชื่อมต่อ Google Apps Script (fetch + auto-retry) ต้องอยู่ก่อน script หลัก -->
 <script src="gas-client.js"></script>
 <script>
-// ── AUTH GATE ──
-function unlockAdmin() {
-  document.getElementById('login-screen').style.display = 'none';
-  document.getElementById('admin-layout').classList.add('unlocked');
-  loadGeneral(); loadSlideshow(); loadEdpex(); loadAunqa(); loadTools();
+function mountAdminApp(payload) {
+  const data = JSON.parse(payload);
+  const root = document.getElementById('admin-root');
+  root.className = 'layout';
+  root.innerHTML = data.html;
+
+  const s = document.createElement('script');
+  s.textContent = data.script;
+  document.body.appendChild(s);
+
+  const loginEl = document.getElementById('login-screen');
+  if (loginEl) loginEl.remove();
 }
 
 async function handleLogin(e) {
@@ -221,16 +134,18 @@ async function handleLogin(e) {
 
   sessionStorage.setItem('fthm_admin_key', key);
   try {
-    await window.gasCall('verifyAdminKey', []);
-    unlockAdmin();
+    const res = await window.gasCall('getAdminApp', []);
+    mountAdminApp(res);
   } catch (err) {
     sessionStorage.removeItem('fthm_admin_key');
     errEl.textContent = err.message || 'รหัสผ่านไม่ถูกต้อง';
     input.value = '';
     input.focus();
   } finally {
-    btn.disabled = false;
-    btn.innerHTML = '<i class="ti ti-login"></i>เข้าสู่ระบบ';
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ti ti-login"></i>เข้าสู่ระบบ';
+    }
   }
 }
 
@@ -239,308 +154,16 @@ function logoutAdmin() {
   location.reload();
 }
 
-// เช็กว่าเคยล็อกอินค้างไว้ในแท็บนี้หรือไม่
+// ตรวจสอบ Session อัตโนมัติหากเคยล็อกอินค้างไว้ในแท็บนี้
 (async function checkSavedSession() {
   if (!sessionStorage.getItem('fthm_admin_key')) return;
   try {
-    await window.gasCall('verifyAdminKey', []);
-    unlockAdmin();
+    const res = await window.gasCall('getAdminApp', []);
+    mountAdminApp(res);
   } catch (_) {
     sessionStorage.removeItem('fthm_admin_key');
   }
 })();
-
-// ── NAV ──
-document.querySelectorAll('.nav-btn[data-sec]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.nav-btn[data-sec]').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('sec-'+btn.dataset.sec).classList.add('active');
-  });
-});
-
-// ── UTILS ──
-function toast(msg,type='ok'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.classList.remove('show'),3500);}
-function setSaving(on){document.getElementById('saving').classList[on?'add':'remove']('show');}
-function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-
-// ── COMPRESS & UPLOAD ──
-function compressAndUpload(file, onSuccess){
-  const img=new Image(), reader=new FileReader();
-  reader.onload=e=>{
-    img.onload=()=>{
-      const MAX=1200; let w=img.width,h=img.height;
-      if(w>MAX){h=Math.round(h*MAX/w);w=MAX;}
-      const canvas=document.createElement('canvas');
-      canvas.width=w; canvas.height=h;
-      canvas.getContext('2d').drawImage(img,0,0,w,h);
-      const base64=canvas.toDataURL('image/jpeg',0.85).split(',')[1];
-      setSaving(true);
-      google.script.run
-        .withSuccessHandler(res=>{
-          setSaving(false);
-          const r=JSON.parse(res);
-          if(r.ok) onSuccess(r.fileId);
-          else toast('อัปโหลดไม่สำเร็จ: '+r.error,'err');
-        })
-        .withFailureHandler(()=>{setSaving(false);toast('เกิดข้อผิดพลาด','err');})
-        .uploadImage(base64, file.name, 'image/jpeg');
-    };
-    img.src=e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-// ════════════════════════════════════════════
-// ── GENERAL BLOCKS ──
-// ════════════════════════════════════════════
-let blocks=[];
-
-function renderBlocks(){
-  document.getElementById('general-blocks').innerHTML=blocks.map((b,i)=>`
-    <div class="block-item" id="block-${i}">
-      <div class="block-hdr">
-        <span class="block-badge">บล็อกที่ ${i+1}</span>
-        <div class="block-actions">
-          ${i>0?`<button class="btn-ghost" onclick="moveBlock(${i},-1)" title="เลื่อนขึ้น"><i class="ti ti-arrow-up"></i></button>`:''}
-          ${i<blocks.length-1?`<button class="btn-ghost" onclick="moveBlock(${i},1)" title="เลื่อนลง"><i class="ti ti-arrow-down"></i></button>`:''}
-          <button class="btn-danger" onclick="removeBlock(${i})"><i class="ti ti-trash"></i>ลบ</button>
-        </div>
-      </div>
-      <div class="field"><label>หัวข้อ</label><input type="text" value="${escH(b.heading)}" onchange="blocks[${i}].heading=this.value" placeholder="หัวข้อ..."/></div>
-      <div class="field"><label>เนื้อหา</label><textarea rows="4" onchange="blocks[${i}].body=this.value" placeholder="เนื้อหา...">${escH(b.body)}</textarea></div>
-      <div class="field">
-        <label>รูปภาพประกอบ (หลายรูปได้ — แสดงเป็น Slideshow)</label>
-        <div class="imgs-grid" id="imgs-${i}">
-          ${(b.images||[]).map((img,j)=>`
-            <div class="img-thumb">
-              ${img.startsWith('data:')?`<img src="${img}" alt=""/>`:`<div class="img-thumb-ph"><i class="ti ti-photo"></i><br/>รูป ${j+1}<br/>(บันทึกแล้ว)</div>`}
-              <button class="img-del" onclick="removeImg(${i},${j})" title="ลบรูปนี้">×</button>
-            </div>`).join('')}
-        </div>
-        <div class="upload-row">
-          <input type="file" accept="image/*" id="file-${i}" style="flex:1"/>
-          <button class="btn-ghost" onclick="uploadImg(${i})"><i class="ti ti-upload"></i>อัปโหลด</button>
-        </div>
-        <div id="upload-status-${i}" style="font-size:11px;color:#059669;margin-top:4px"></div>
-      </div>
-    </div>`).join('');
-}
-
-function addBlock(){blocks.push({heading:'',body:'',images:[]});renderBlocks();setTimeout(()=>{document.getElementById('block-'+(blocks.length-1))?.scrollIntoView({behavior:'smooth'});},100);}
-function removeBlock(i){if(!confirm('ลบบล็อกนี้?'))return;blocks.splice(i,1);renderBlocks();}
-function moveBlock(i,dir){const j=i+dir;if(j<0||j>=blocks.length)return;[blocks[i],blocks[j]]=[blocks[j],blocks[i]];renderBlocks();}
-function removeImg(bi,ii){blocks[bi].images.splice(ii,1);renderBlocks();}
-
-function uploadImg(i){
-  const input=document.getElementById('file-'+i);
-  const file=input.files[0];
-  if(!file){toast('กรุณาเลือกรูปก่อน','err');return;}
-  if(!blocks[i].images) blocks[i].images=[];
-  compressAndUpload(file, fileId=>{
-    blocks[i].images.push('FILEID:'+fileId);
-    input.value='';
-    const st=document.getElementById('upload-status-'+i);
-    if(st) st.textContent='✓ อัปโหลดสำเร็จ (รูปที่ '+blocks[i].images.length+') กด "บันทึก" เพื่อยืนยัน';
-    const grid=document.getElementById('imgs-'+i);
-    if(grid){
-      const j=blocks[i].images.length-1;
-      const div=document.createElement('div');div.className='img-thumb';
-      div.innerHTML=`<div class="img-thumb-ph"><i class="ti ti-photo"></i><br/>รูป ${j+1}<br/>(บันทึกแล้ว)</div><button class="img-del" onclick="removeImg(${i},${j})" title="ลบรูปนี้">×</button>`;
-      grid.appendChild(div);
-    }
-    toast('อัปโหลดสำเร็จ ✓');
-  });
-}
-
-function loadGeneral(){
-  google.script.run.withSuccessHandler(res=>{
-    const data=JSON.parse(res);
-    blocks=Array.isArray(data)?data:[];
-    blocks.forEach(b=>{
-      if(!b.images) b.images=[];
-      if(b.image&&b.image.startsWith('FILEID:')&&!b.images.includes(b.image)) b.images.unshift(b.image);
-    });
-    renderBlocks();
-  }).withFailureHandler(()=>{blocks=[{heading:'',body:'',images:[]}];renderBlocks();}).getGeneralContent();
-}
-
-function saveGeneral(){
-  const toSave=blocks.map(b=>({heading:b.heading||'',body:b.body||'',image:'',images:(b.images||[]).filter(img=>img&&img.startsWith('FILEID:'))}));
-  setSaving(true);
-  google.script.run
-    .withSuccessHandler(()=>{setSaving(false);toast('บันทึกสำเร็จ ✓');})
-    .withFailureHandler(e=>{setSaving(false);toast('เกิดข้อผิดพลาด: '+(e&&e.message||''),'err');})
-    .saveGeneralContent(JSON.stringify(toSave));
-}
-
-// ════════════════════════════════════════════
-// ── SLIDESHOW ──
-// ════════════════════════════════════════════
-let slideshowData=[];
-
-function renderSlideshowItems(){
-  if(!slideshowData.length){
-    document.getElementById('slideshow-items').innerHTML='<p style="color:#9ca3af;text-align:center;padding:24px">ยังไม่มีสไลด์ กด "เพิ่มสไลด์ใหม่" ด้านล่าง</p>';
-    return;
-  }
-  document.getElementById('slideshow-items').innerHTML=slideshowData.map((s,i)=>`
-    <div class="slide-item">
-      <div class="slide-hdr">
-        <span class="slide-badge">สไลด์ ${i+1}</span>
-        <div style="display:flex;gap:6px">
-          ${i>0?`<button class="btn-ghost" onclick="moveSlide(${i},-1)"><i class="ti ti-arrow-up"></i></button>`:''}
-          ${i<slideshowData.length-1?`<button class="btn-ghost" onclick="moveSlide(${i},1)"><i class="ti ti-arrow-down"></i></button>`:''}
-          <button class="btn-danger" onclick="removeSlide(${i})"><i class="ti ti-trash"></i>ลบ</button>
-        </div>
-      </div>
-      <div class="field"><label>Eyebrow (ข้อความเล็กบนหัวข้อ)</label><input type="text" value="${escH(s.eyebrow)}" onchange="slideshowData[${i}].eyebrow=this.value" placeholder="เช่น คณะการท่องเที่ยวฯ"/></div>
-      <div class="field"><label>หัวข้อหลัก</label><input type="text" value="${escH(s.title)}" onchange="slideshowData[${i}].title=this.value"/></div>
-      <div class="field"><label>คำบรรยาย</label><textarea rows="2" onchange="slideshowData[${i}].desc=this.value">${escH(s.desc)}</textarea></div>
-      <div class="row">
-        <div class="field">
-          <label>สีพื้นหลัง (hex) <span style="color:#9ca3af">— ใช้เมื่อไม่มีรูป</span></label>
-          <input type="text" value="${s.bg||'#1a1d2e'}" id="bg-input-${i}" onchange="slideshowData[${i}].bg=this.value;document.getElementById('bg-prev-${i}').style.background=this.value" placeholder="#1a1d2e"/>
-          <div class="color-preview" id="bg-prev-${i}" style="background:${s.bg||'#1a1d2e'}"></div>
-        </div>
-        <div class="field">
-          <label>รูปพื้นหลัง (ไม่บังคับ)</label>
-          <div class="upload-row">
-            <input type="file" accept="image/*" id="sfile-${i}" style="flex:1"/>
-            <button class="btn-ghost" onclick="uploadSlideImg(${i})"><i class="ti ti-upload"></i>อัปโหลด</button>
-          </div>
-          ${s.image?`<div style="margin-top:6px;font-size:11px;color:#059669"><i class="ti ti-check"></i> ${s.image.startsWith('FILEID:')?'มีรูปในระบบแล้ว':'มีรูปอยู่แล้ว'}</div><button class="btn-danger" style="margin-top:4px" onclick="slideshowData[${i}].image='';renderSlideshowItems()"><i class="ti ti-x"></i>ลบรูป</button>`:'<div style="font-size:11px;color:#9ca3af;margin-top:4px">ยังไม่มีรูป</div>'}
-        </div>
-      </div>
-    </div>`).join('');
-}
-
-function addSlide(){
-  slideshowData.push({eyebrow:'',title:'หัวข้อสไลด์ใหม่',desc:'คำบรรยาย',image:'',bg:'#1a1d2e'});
-  renderSlideshowItems();
-  setTimeout(()=>{document.getElementById('slideshow-items').lastElementChild?.scrollIntoView({behavior:'smooth'});},100);
-}
-function removeSlide(i){if(!confirm('ลบสไลด์นี้?'))return;slideshowData.splice(i,1);renderSlideshowItems();}
-function moveSlide(i,dir){const j=i+dir;if(j<0||j>=slideshowData.length)return;[slideshowData[i],slideshowData[j]]=[slideshowData[j],slideshowData[i]];renderSlideshowItems();}
-
-function uploadSlideImg(i){
-  const input=document.getElementById('sfile-'+i);
-  const file=input.files[0];
-  if(!file){toast('กรุณาเลือกรูปก่อน','err');return;}
-  compressAndUpload(file, fileId=>{
-    slideshowData[i].image='FILEID:'+fileId;
-    renderSlideshowItems();
-    toast('อัปโหลดรูปสไลด์ '+(i+1)+' สำเร็จ ✓');
-  });
-}
-
-function loadSlideshow(){
-  google.script.run.withSuccessHandler(res=>{
-    const data=JSON.parse(res);
-    slideshowData=Array.isArray(data)?data:[];
-    renderSlideshowItems();
-  }).withFailureHandler(()=>{slideshowData=[];renderSlideshowItems();}).getSlideshowData();
-}
-
-function saveSlideshow(){
-  const toSave=slideshowData.map(s=>({eyebrow:s.eyebrow||'',title:s.title||'',desc:s.desc||'',bg:s.bg||'#1a1d2e',image:s.image&&s.image.startsWith('FILEID:')?s.image:''}));
-  setSaving(true);
-  google.script.run
-    .withSuccessHandler(()=>{setSaving(false);toast('บันทึก Slideshow สำเร็จ ✓');})
-    .withFailureHandler(e=>{setSaving(false);toast('เกิดข้อผิดพลาด: '+(e&&e.message||''),'err');})
-    .saveSlideshowData(JSON.stringify(toSave));
-}
-
-// ════════════════════════════════════════════
-// ── EDPEX ──
-// ════════════════════════════════════════════
-const CAT=['หมวด 1','หมวด 2','หมวด 3','หมวด 4','หมวด 5','หมวด 6','หมวด 7'];
-let edpexData=[];
-
-function renderEdpexRows(){
-  document.getElementById('edpex-rows').innerHTML=edpexData.map((r,i)=>`
-    <div class="edpex-item">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <strong style="font-size:13px">ปี ${r.year}</strong>
-        <button class="btn-danger" onclick="removeEdpexRow(${i})"><i class="ti ti-trash"></i>ลบ</button>
-      </div>
-      <div class="row3">
-        <div class="field"><label>ปี (พ.ศ.)</label><input type="number" value="${r.year}" onchange="edpexData[${i}].year=+this.value;updateEdpexTotal(${i})"/></div>
-        ${[1,2,3,4,5,6,7].map(n=>`<div class="field"><label>${CAT[n-1]}</label><input type="number" value="${r['s'+n]||0}" onchange="edpexData[${i}].s${n}=+this.value;updateEdpexTotal(${i})"/></div>`).join('')}
-        <div class="field"><label>รวม</label><input type="number" id="et-${i}" value="${r.total||0}" readonly style="background:#f8f9fc"/></div>
-      </div>
-    </div>`).join('');
-}
-function updateEdpexTotal(i){const t=[1,2,3,4,5,6,7].reduce((a,n)=>a+(+edpexData[i]['s'+n]||0),0);edpexData[i].total=t;const el=document.getElementById('et-'+i);if(el)el.value=t;}
-function addEdpexRow(){edpexData.push({year:new Date().getFullYear()+543,s1:0,s2:0,s3:0,s4:0,s5:0,s6:0,s7:0,total:0});renderEdpexRows();}
-function removeEdpexRow(i){edpexData.splice(i,1);renderEdpexRows();}
-function loadEdpex(){google.script.run.withSuccessHandler(res=>{edpexData=JSON.parse(res);renderEdpexRows();}).getEdpexData();}
-function saveEdpex(){setSaving(true);google.script.run.withSuccessHandler(()=>{setSaving(false);toast('บันทึกสำเร็จ ✓');}).withFailureHandler(e=>{setSaving(false);toast('เกิดข้อผิดพลาด: '+(e&&e.message||''),'err');}).saveEdpexData(JSON.stringify(edpexData));}
-
-// ════════════════════════════════════════════
-// ── AUN-QA ──
-// ════════════════════════════════════════════
-const AUN_CRIT=['C1','C2','C3','C4','C5','C6','C7','C8'];
-const PROG_NAMES={'TM-B':'ศศ.บ. สาขาวิชาการจัดการการท่องเที่ยวและบริการ (หลักสูตรปรับปรุง พ.ศ. 2565)','HM-B':'ศศ.บ. สาขาวิชาการจัดการโรงแรมและบริการ (หลักสูตรปรับปรุง พ.ศ. 2565)','ITM-B':'ศศ.บ. สาขาวิชาการจัดการการท่องเที่ยวและบริการนานาชาติ (หลักสูตรภาษาอังกฤษ) (หลักสูตรปรับปรุง พ.ศ. 2565)','CA-B':'ศศ.บ. สาขาวิชาศิลปะการปรุงอาหารและการจัดการบริการด้วยไมตรีจิต (หลักสูตรใหม่ พ.ศ. 2566)','TH-M':'ศศ.ม. สาขาวิชาการจัดการการท่องเที่ยวและการโรงแรม (หลักสูตรปรับปรุง พ.ศ. 2565)','TH-D':'ปร.ด. สาขาวิชาการจัดการการท่องเที่ยวและการโรงแรม (หลักสูตรปรับปรุง พ.ศ. 2566)'};
-let aunqaData=[];
-
-function renderAunqaCards(){
-  const codes=[...new Set(aunqaData.map(r=>r.code||r.program))];
-  document.getElementById('aunqa-cards').innerHTML=codes.map(code=>{
-    const rows=aunqaData.filter(r=>(r.code||r.program)===code);
-    const full=rows[0]?.fullname||PROG_NAMES[code]||code;
-    return `<div class="card">
-      <div class="card-hd" style="display:flex;justify-content:space-between;align-items:center">
-        <span style="font-size:12px;font-weight:700;color:#4f8ef7;background:#EEF2FF;padding:2px 10px;border-radius:20px">${code}</span>
-        <button class="btn-ghost" onclick="addYearRow('${code}')"><i class="ti ti-plus"></i>เพิ่มปี</button>
-      </div>
-      <div class="field" style="margin-top:8px"><label>ชื่อเต็มหลักสูตร</label><input type="text" value="${escH(full)}" onchange="updateFullname('${code}',this.value)"/></div>
-      ${rows.map(r=>{
-        const gi=aunqaData.indexOf(r);
-        return `<div style="margin-top:10px;padding:12px;background:#f8f9fc;border-radius:8px;border:1px solid #f0f1f5">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-            <strong style="font-size:12px">ปี ${r.year}</strong>
-            <button class="btn-danger" onclick="removeAunqaRow(${gi})"><i class="ti ti-trash"></i>ลบ</button>
-          </div>
-          <div class="row3">
-            <div class="field"><label>ปี</label><input type="number" value="${r.year}" onchange="aunqaData[${gi}].year=+this.value"/></div>
-            <div class="field"><label>Overall</label><input type="number" step="0.01" value="${r.overall||0}" onchange="aunqaData[${gi}].overall=+this.value"/></div>
-            ${AUN_CRIT.map(c=>`<div class="field"><label>${c}</label><input type="number" step="0.01" value="${r[c.toLowerCase()]||0}" onchange="aunqaData[${gi}]['${c.toLowerCase()}']=+this.value"/></div>`).join('')}
-          </div>
-        </div>`;
-      }).join('')}
-    </div>`;
-  }).join('');
-}
-
-function updateFullname(code,val){aunqaData.filter(r=>(r.code||r.program)===code).forEach(r=>{r.fullname=val;});}
-function addYearRow(code){
-  const rows=aunqaData.filter(r=>(r.code||r.program)===code);
-  aunqaData.push({code,program:rows[0]?.fullname||PROG_NAMES[code]||code,fullname:rows[0]?.fullname||PROG_NAMES[code]||code,year:new Date().getFullYear()+543,overall:0,c1:0,c2:0,c3:0,c4:0,c5:0,c6:0,c7:0,c8:0,color:rows[0]?.color||'#4f8ef7'});
-  renderAunqaCards();
-}
-function removeAunqaRow(i){if(!confirm('ลบข้อมูลปีนี้?'))return;aunqaData.splice(i,1);renderAunqaCards();}
-function loadAunqa(){google.script.run.withSuccessHandler(res=>{aunqaData=JSON.parse(res);aunqaData.forEach(r=>{if(!r.code)r.code=r.program;if(!r.fullname)r.fullname=PROG_NAMES[r.code]||r.program;});renderAunqaCards();}).getAunqaData();}
-function saveAunqa(){aunqaData.forEach(r=>{r.program=r.fullname||r.program;});setSaving(true);google.script.run.withSuccessHandler(()=>{setSaving(false);toast('บันทึกสำเร็จ ✓');}).withFailureHandler(e=>{setSaving(false);toast('เกิดข้อผิดพลาด: '+(e&&e.message||''),'err');}).saveAunqaData(JSON.stringify(aunqaData));}
-
-// ════════════════════════════════════════════
-// ── TOOLS ──
-// ════════════════════════════════════════════
-let toolsData=[];
-function renderToolsRows(){
-  document.getElementById('tools-rows').innerHTML=toolsData.map((t,i)=>`
-    <div class="tool-row">
-      <div class="field" style="margin:0"><label>กลุ่ม</label><input type="text" value="${escH(t.group)}" onchange="toolsData[${i}].group=this.value" placeholder="เช่น นิสิตใหม่"/></div>
-      <div class="field" style="margin:0"><label>ชื่อระบบ</label><input type="text" value="${escH(t.title)}" onchange="toolsData[${i}].title=this.value"/></div>
-      <div class="field" style="margin:0"><label>ลิ้งก์ URL</label><input type="url" value="${escH(t.url)}" onchange="toolsData[${i}].url=this.value"/></div>
-      <button class="btn-danger" style="flex-shrink:0;margin-top:16px" onclick="removeToolRow(${i})"><i class="ti ti-trash"></i></button>
-    </div>`).join('');
-}
-function addToolRow(){toolsData.push({title:'',desc:'',url:'',icon:'ti-link',group:''});renderToolsRows();}
-function removeToolRow(i){toolsData.splice(i,1);renderToolsRows();}
-function loadTools(){google.script.run.withSuccessHandler(res=>{toolsData=JSON.parse(res);renderToolsRows();}).getToolsData();}
-function saveTools(){setSaving(true);google.script.run.withSuccessHandler(()=>{setSaving(false);toast('บันทึกสำเร็จ ✓');}).withFailureHandler(e=>{setSaving(false);toast('เกิดข้อผิดพลาด: '+(e&&e.message||''),'err');}).saveToolsData(JSON.stringify(toolsData));}
 </script>
 </body>
 </html>
