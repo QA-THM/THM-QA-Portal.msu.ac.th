@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
   // ▼▼▼ แก้บรรทัดนี้: เอา /a/ ออก ให้เหลือแค่ /macros/s/... ▼▼▼
-  const GAS_URL = 'https://script.google.com/a/macros/msu.ac.th/s/AKfycbxt7uCWfQT_LnwA4F_AhAX6aSr2BhRq9HGwfIIbfqe4N0mRBqnHYz0qsmhbva3QLT4/exec';
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbwDbxISsXhd64qbf6FXj_pNEVtVqb_ot2ykzEzvpTJQzbZqBSdCa3ncxqvcCuHQgeGu/exec';
   // ▲▲▲ ─────────────────────────────────────────────────────────── ▲▲▲
 
   const MAX_RETRY = 3;          // ส่งซ้ำสูงสุด 3 ครั้ง (นอกเหนือจากครั้งแรก)
